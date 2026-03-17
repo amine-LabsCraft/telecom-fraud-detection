@@ -1,0 +1,114 @@
+🛡️ J’ai construit un système d’IA capable de détecter la fraude télécom en temps réel.
+
+Ces dernières semaines, j’ai développé TelecomGuard, un projet complet de détection de fraude pour les opérateurs mobiles — de la génération des données jusqu’au dashboard utilisé par une équipe sécurité.
+
+L’objectif était simple : reproduire un vrai système de détection de fraude utilisé en production.
+
+📊 Génération de données réalistes
+
+Le projet commence par la création d’un dataset complet :
+
+100 000 Call Detail Records (CDR) : appels, durée, numéros appelant/appelé, tour cellulaire utilisée
+
+50 000 transactions mobile money
+
+J’ai également injecté 6 types de fraude réalistes :
+
+• IRSF (appels internationaux frauduleux)
+• SIM Swap
+• SMS Spam
+• Fraud Rings (réseaux d’utilisateurs qui collaborent)
+• Mobile Money Fraud
+• Stolen SIM
+
+Les données sont adaptées au contexte marocain : format de numéro international, tours cellulaires de grandes villes, systèmes de paiement mobile.
+
+🤖 Plusieurs modèles d’IA combinés
+
+Pour améliorer la précision, j’ai combiné 3 approches différentes.
+
+1️⃣ Modèles d’anomalie classiques
+
+Ces modèles apprennent le comportement normal et détectent les activités inhabituelles :
+
+Isolation Forest
+
+Local Outlier Factor
+
+One-Class SVM
+
+Résultat : AUC ≈ 0.97 – 0.99
+
+2️⃣ Deep Learning
+
+Un autoencoder PyTorch apprend à reconstruire le comportement normal.
+Si l’erreur de reconstruction devient élevée → comportement suspect.
+
+Résultat : AUC ≈ 0.998
+
+3️⃣ Analyse de graphes
+
+J’ai construit un graphe d’interactions entre utilisateurs :
+
+un nœud représente un utilisateur
+
+une arête représente un appel ou une transaction
+
+Un modèle GraphSAGE analyse la structure du réseau pour détecter les groupes de fraude organisés.
+
+Résultat :
+🔎 100 % des fraud rings détectés
+
+⚡ Détection en temps réel
+
+Le système peut analyser les événements en direct.
+
+Chaque appel ou transaction est automatiquement :
+
+1️⃣ transformé en variables comportementales
+2️⃣ analysé par les modèles d’IA
+3️⃣ converti en score de fraude
+
+Temps de réponse moyen : moins de 6 millisecondes.
+
+🖥️ Dashboard pour analystes fraude
+
+J’ai aussi créé une interface web pour les équipes sécurité, avec :
+
+score de risque en temps réel
+
+historique des événements
+
+contribution de chaque modèle au score final
+
+alertes de fraude
+
+visualisation des réseaux suspects.
+
+🧪 Tests automatisés
+
+Le projet est sécurisé par 187 tests automatisés qui vérifient :
+
+la génération des données
+
+le fonctionnement des modèles
+
+l’API de détection
+
+le traitement des événements en temps réel
+
+Résultat : 187 tests exécutés — 0 échec.
+
+🧰 Stack technique
+
+Python · PyTorch · Scikit-learn · FastAPI · Kafka · Docker · Graph Neural Networks
+
+Ce projet m’a permis de travailler sur des problématiques très concrètes :
+
+✔ données fortement déséquilibrées (fraude < 2 %)
+✔ détection d’anomalies en temps réel
+✔ analyse de graphes de fraude
+✔ conception d’un système complet de détection IA
+
+📁 Projet open source :
+https://github.com/amine-LabsCraft
