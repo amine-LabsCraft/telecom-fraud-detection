@@ -608,6 +608,12 @@ Ce projet est distribué sous licence **MIT**. Voir le fichier [LICENSE](./LICEN
 
 Construit avec ❤️ pour la détection de fraude télécom en Afrique du Nord
 
+**Mobile Fraud Detection AI**
+*by* **Amine Ait Ali** · Data & AI Engineer
+
+[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=flat&logo=github)](https://github.com/amine-LabsCraft)
+[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
+
 **[⬆ Retour en haut](#mobile-fraud-detection-ai)**
 
 </div>
