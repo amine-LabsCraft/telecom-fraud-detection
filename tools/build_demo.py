@@ -15,7 +15,8 @@ from telecomguard.schemas import CallEvent
 from telecomguard.scoring import FraudScorer
 
 DOCS = Path(__file__).parents[1] / "docs"
-CHART_STYLE = """
+IMAGES = DOCS / "images"
+CARD_STYLE = """
 .bg { fill: #ffffff; } .line { stroke: #257de0; } .grid { stroke: #e4e4e4; }
 .limit { stroke: #b3261e; } .fraud { fill: #b3261e; } .ok { fill: #257de0; }
 .ink { fill: #191919; } .muted { fill: #666666; } .ring { stroke: #ffffff; }
@@ -24,8 +25,8 @@ CHART_STYLE = """
   .limit { stroke: #ff8a80; } .fraud { fill: #ff8a80; } .ok { fill: #338ced; }
   .ink { fill: #f1f1f1; } .muted { fill: #a8a8a8; } .ring { stroke: #191919; }
 }
-text { font: 15px "Segoe UI", system-ui, sans-serif; }
-.title { font-size: 19px; font-weight: 600; }
+text { font: 17px "Segoe UI", system-ui, sans-serif; }
+.title { font-size: 23px; font-weight: 600; }
 .line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; }
 .grid, .limit { stroke-width: 1; } .limit { stroke-dasharray: 6 5; } .ring { stroke-width: 2; }
 @media (prefers-reduced-motion: no-preference) {
@@ -121,13 +122,24 @@ def scenarios(rng: random.Random) -> list[dict]:
                 ),
             ],
         },
+        {
+            "id": "company",
+            "name": "Entreprise pressée",
+            "story": "Une entreprise prévient ses clients par SMS, un toutes les 40 secondes.",
+            "fraud": False,
+            "hour": 9,
+            "events": [
+                {"m": i * 2 / 3, "receiver_id": number(), "call_type": "sms"} for i in range(30)
+            ],
+        },
     ]
 
 
-def _panel(scenario: dict, threshold: float, left: int) -> str:
-    """Draw one scenario as an animated score line."""
-    width, top, bottom = 390, 100, 300
+def case_card(scenario: dict, threshold: float) -> str:
+    """Draw the score of one scenario as an animated line, with its verdict."""
+    left, width, top, bottom = 60, 700, 80, 230
     scores = [event["score"] for event in scenario["events"]]
+    alerts = [event["decision"] != "NORMAL" for event in scenario["events"]]
     step = width / (len(scores) - 1)
 
     def y(score: float) -> float:
@@ -135,40 +147,96 @@ def _panel(scenario: dict, threshold: float, left: int) -> str:
 
     points = [(round(left + i * step, 1), y(score)) for i, score in enumerate(scores)]
     path = "M" + " L".join(f"{px} {py}" for px, py in points)
+    marks = "".join(
+        f'<circle class="fraud ring" cx="{px}" cy="{py}" r="6"/>'
+        for (px, py), alert in zip(points, alerts)
+        if alert
+    )
     x, last = points[-1]
-    fraud = scores[-1] >= threshold
-    color, verdict = ("fraud", "Fraude") if fraud else ("ok", "Normal")
-    final = f"{scores[-1]:.2f}".replace(".", ",")
+    if not alerts[-1]:
+        marks += f'<circle class="ok ring" cx="{x}" cy="{last}" r="6"/>'
+    if not any(alerts):
+        verdict = "Aucune alerte"
+    elif scenario["fraud"]:
+        verdict = f"Alerte à l'événement {alerts.index(True) + 1} sur {len(alerts)}"
+    else:
+        verdict = f"Fausse alerte pendant {sum(alerts)} événements"
     grid = "".join(
         f'<path class="grid" d="M{left} {y(v)}h{width}"/>'
-        f'<text class="muted" x="{left - 10}" y="{y(v) + 5}" text-anchor="end">{text}</text>'
-        for v, text in ((0, "0"), (0.5, "0,5"), (1, "1"))
+        f'<text class="muted" x="{left - 10}" y="{y(v) + 5}" text-anchor="end">{v}</text>'
+        for v in (0, 1)
     )
-    return f"""
-<text class="ink title" x="{left}" y="44">{scenario["name"]}</text>
-<text class="muted" x="{left}" y="70">{len(scores)} événements, score de fraude</text>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img">
+<title>{scenario["name"]} : {verdict}</title>
+<style>{CARD_STYLE}</style>
+<rect class="bg" width="800" height="260" rx="12"/>
+<text class="ink title" x="24" y="44">{scenario["name"]}</text>
 {grid}
 <path class="limit" d="M{left} {y(threshold)}h{width}"/>
-<text class="muted" x="{left + width}" y="{y(threshold) - 8}"
- text-anchor="end">Seuil de fraude</text>
+<text class="muted" x="{left + width}" y="{y(threshold) - 8}" text-anchor="end">Seuil</text>
 <path class="line" pathLength="1" d="{path}"/>
-<g class="verdict">
-<circle class="{color} ring" cx="{x}" cy="{last}" r="7"/>
-<text class="ink title" x="{left + width}" y="44" text-anchor="end">{verdict} ({final})</text>
-</g>"""
+<g class="verdict">{marks}
+<text class="ink title" x="{left + width}" y="44" text-anchor="end">{verdict}</text></g>
+</svg>
+"""
 
 
-def animated_chart(data: dict) -> str:
-    """Build the README animation: a hard legitimate case next to a real attack."""
-    chosen = {scenario["id"]: scenario for scenario in data["scenarios"]}
-    panels = _panel(chosen["traveller"], data["threshold"], 70)
-    panels += _panel(chosen["sms"], data["threshold"], 560)
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img">\n'
-        "<title>Le score du voyageur reste sous le seuil, celui de la campagne de SMS le "
-        f"dépasse</title>\n<style>{CHART_STYLE}</style>\n"
-        f'<rect class="bg" width="1000" height="330" rx="12"/>{panels}\n</svg>\n'
-    )
+def banner(data: dict) -> str:
+    """Draw real scores as bars that pass under a scanner."""
+    events = {scenario["id"]: scenario["events"] for scenario in data["scenarios"]}
+    order = ["normal", "traveller", "normal", "sms", "normal", "swap", "traveller", "irsf"]
+    stream = [event for name in order for event in events[name][:24]]
+    pitch, scan, floor = 14, 820, 344
+    width = pitch * len(stream)
+    waiting, scored = [], []
+    for i in range(2 * len(stream)):  # drawn twice, so that the loop has no seam
+        event = stream[i % len(stream)]
+        x, height = i * pitch, round(12 + 138 * event["score"])
+        color = "normal" if event["decision"] == "NORMAL" else "fraud"
+        waiting.append(f"M{x} {floor}v-26")
+        scored.append((color, f"M{x} {floor}v-{height}"))
+    paths = {
+        color: "".join(path for name, path in scored if name == color)
+        for color in ("normal", "fraud")
+    }
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" role="img">
+<title>TelecomGuard : sous le scanner, les fraudes ressortent en rouge</title>
+<style>
+text {{ font-family: "Segoe UI", system-ui, sans-serif; fill: #ffffff; }}
+.name {{ font-size: 72px; font-weight: 700; }}
+.tagline {{ font-size: 30px; fill: #c4d3e6; }}
+.key {{ font-size: 24px; }}
+.stream path {{ stroke-width: 8; stroke-linecap: round; }}
+.waiting {{ stroke: #48617f; }} .normal {{ stroke: #5aa5f2; }} .fraud {{ stroke: #ff7b70; }}
+@media (prefers-reduced-motion: no-preference) {{
+  .stream {{ animation: pass {round(len(stream) * 0.3)}s linear infinite; }}
+  .beam {{ animation: glow 1.8s ease-in-out infinite alternate; }}
+}}
+@keyframes pass {{ to {{ transform: translateX(-{width}px); }} }}
+@keyframes glow {{ from {{ opacity: .15; }} to {{ opacity: .45; }} }}
+</style>
+<defs>
+<clipPath id="card"><rect width="1200" height="370" rx="16"/></clipPath>
+<clipPath id="before"><rect x="{scan}" width="{1200 - scan}" height="370"/></clipPath>
+<clipPath id="after"><rect width="{scan}" height="370"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="1200" height="370" fill="#0f1f33"/>
+<g clip-path="url(#before)"><g class="stream"><path class="waiting" d="{"".join(waiting)}"/></g></g>
+<g clip-path="url(#after)"><g class="stream">
+<path class="normal" d="{paths["normal"]}"/><path class="fraud" d="{paths["fraud"]}"/>
+</g></g>
+<rect class="beam" x="{scan - 14}" y="40" width="28" height="330" fill="#5aa5f2" opacity=".3"/>
+<path d="M{scan} 40V370" stroke="#ffffff" stroke-width="3"/>
+</g>
+<text class="name" x="52" y="104">TelecomGuard</text>
+<text class="tagline" x="56" y="152">Trouver le fraudeur dans la foule</text>
+<path d="M880 92v-24" stroke="#5aa5f2" stroke-width="8" stroke-linecap="round"/>
+<text class="key" x="902" y="90">Classé normal</text>
+<path d="M880 138v-24" stroke="#ff7b70" stroke-width="8" stroke-linecap="round"/>
+<text class="key" x="902" y="136">Classé fraude</text>
+</svg>
+"""
 
 
 def main() -> None:
@@ -208,10 +276,13 @@ def main() -> None:
     data = {"threshold": round(model.fraud_threshold, 4), "scenarios": output}
     text = json.dumps(data, ensure_ascii=False, indent=1)
     (DOCS / "demo").mkdir(parents=True, exist_ok=True)
-    for path, content in (
-        (DOCS / "demo" / "scenarios.js", f"window.DEMO = {text};\n"),
-        (DOCS / "images" / "score_anime.svg", animated_chart(data)),
-    ):
+    files = {
+        DOCS / "demo" / "scenarios.js": f"window.DEMO = {text};\n",
+        IMAGES / "banniere.svg": banner(data),
+    }
+    for scenario in output[1:]:  # the ordinary customer has no case file
+        files[IMAGES / f"dossier_{scenario['id']}.svg"] = case_card(scenario, data["threshold"])
+    for path, content in files.items():
         path.write_text(content, encoding="utf-8", newline="\n")
 
 

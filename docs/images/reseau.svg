@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img">
+<title>Schéma : six comptes qui semblent ordinaires forment une boucle d'argent une fois reliés</title>
+<style>
+text { font: 24px "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+.link { stroke: #35506f; stroke-width: 3; }
+.person { fill: #5aa5f2; }
+.loop { fill: none; stroke: #ff7b70; stroke-width: 5; stroke-dasharray: 1; }
+.member { fill: #ff7b70; }
+.money { fill: none; stroke: #ffffff; stroke-width: 13; stroke-linecap: round; stroke-dasharray: .001 1.999; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .loop { animation: trace 9s linear infinite; }
+  .member { animation: reveal 9s linear infinite; }
+  .money { animation: turn 1.5s linear infinite, seen 9s linear infinite; }
+}
+@keyframes trace { 0%, 15% { stroke-dashoffset: 1; } 45%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes reveal { 0%, 35% { fill: #5aa5f2; } 45%, 94% { fill: #ff7b70; } 100% { fill: #5aa5f2; } }
+@keyframes seen { 0%, 45% { opacity: 0; } 50%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes turn { from { stroke-dashoffset: 2; } to { stroke-dashoffset: 0; } }
+</style>
+<rect width="1200" height="340" rx="16" fill="#0f1f33"/>
+<path class="link" d="M90 80L190 190"/>
+<path class="link" d="M190 190L110 270"/>
+<path class="link" d="M90 80L290 90"/>
+<path class="link" d="M290 90L415 150"/>
+<path class="link" d="M190 190L330 240"/>
+<path class="link" d="M330 240L415 150"/>
+<path class="link" d="M790 90L960 120"/>
+<path class="link" d="M860 230L960 120"/>
+<path class="link" d="M960 120L1110 100"/>
+<path class="link" d="M860 230L1040 250"/>
+<path class="link" d="M790 90L860 230"/>
+<path class="link" d="M415 150L509 117"/>
+<path class="link" d="M790 90L691 118"/>
+<path class="link" d="M860 230L691 222"/>
+<path class="loop" pathLength="1" d="M600 65L691 118L691 222L600 275L509 222L509 117Z"/>
+<circle class="person" cx="90" cy="80" r="13"/>
+<circle class="person" cx="190" cy="190" r="13"/>
+<circle class="person" cx="110" cy="270" r="13"/>
+<circle class="person" cx="290" cy="90" r="13"/>
+<circle class="person" cx="330" cy="240" r="13"/>
+<circle class="person" cx="415" cy="150" r="13"/>
+<circle class="person" cx="790" cy="90" r="13"/>
+<circle class="person" cx="860" cy="230" r="13"/>
+<circle class="person" cx="960" cy="120" r="13"/>
+<circle class="person" cx="1040" cy="250" r="13"/>
+<circle class="person" cx="1110" cy="100" r="13"/>
+<circle class="member" cx="600" cy="65" r="15"/>
+<circle class="member" cx="691" cy="118" r="15"/>
+<circle class="member" cx="691" cy="222" r="15"/>
+<circle class="member" cx="600" cy="275" r="15"/>
+<circle class="member" cx="509" cy="222" r="15"/>
+<circle class="member" cx="509" cy="117" r="15"/>
+<path class="money" pathLength="6" d="M600 65L691 118L691 222L600 275L509 222L509 117Z"/>
+</svg>

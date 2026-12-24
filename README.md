@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://amine-labscraft.github.io/telecom-fraud-detection/"><img src="docs/images/banniere.svg" alt="TelecomGuard : chaque événement est noté, puis classé normal, à vérifier ou fraude" width="100%"></a>
+  <a href="https://amine-labscraft.github.io/telecom-fraud-detection/"><img src="docs/images/banniere.svg" alt="TelecomGuard, trouver le fraudeur dans la foule : des événements passent sous un scanner et les fraudes ressortent en rouge" width="100%"></a>
 </p>
 
 <p align="center">
@@ -9,36 +9,115 @@
 </p>
 
 <p align="center"><b>
-  <a href="#démarrage-rapide">Installer</a> &nbsp;|&nbsp;
+  <a href="#à-vous-denquêter">Enquêter</a> &nbsp;|&nbsp;
   <a href="https://amine-labscraft.github.io/telecom-fraud-detection/">Démo</a> &nbsp;|&nbsp;
   <a href="#résultats">Résultats</a> &nbsp;|&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;|&nbsp;
+  <a href="#démarrage-rapide">Installer</a> &nbsp;|&nbsp;
   <a href="#api">API</a> &nbsp;|&nbsp;
   <a href="#limites">Limites</a>
 </b></p>
 
 # TelecomGuard
 
-Détection de fraude pour un opérateur télécom marocain : appels, SMS et mobile money. Le projet va de la simulation des données jusqu'au score en temps réel, par API ou par Kafka.
+Sur un réseau mobile, il y a des voyageurs, des insomniaques, des entreprises pressées et quelques fraudeurs. TelecomGuard cherche les derniers sans déranger les autres : il note chaque appel, chaque SMS et chaque transaction mobile money en quelques millisecondes.
+
+Les barres de la bannière sont de vrais scores du modèle. Plus une barre est haute, plus l'événement est suspect.
 
 > [!NOTE]
-> **Données synthétiques.** Aucun abonné réel n'est utilisé. Les résultats mesurent la méthode sur un trafic simulé. Ils ne prédisent pas la performance sur un vrai réseau.
+> **Données synthétiques.** Aucun abonné réel n'est utilisé. Les résultats mesurent la méthode sur un trafic simulé d'opérateur marocain. Ils ne prédisent pas la performance sur un vrai réseau.
 
-### Un voyageur n'est pas un fraudeur
+## À vous d'enquêter
 
-Le score suit le comportement, événement par événement. Celui du voyageur monte à son arrivée à Paris, puis retombe. Celui de la campagne de SMS franchit le seuil.
+Vous êtes analyste antifraude et quatre dossiers arrivent sur votre bureau. Faites votre choix, **puis** ouvrez le verdict du modèle.
 
-<p align="center">
-  <img src="docs/images/score_anime.svg" alt="Deux courbes animées : le voyageur finit à 0,04, classé normal ; la campagne de SMS finit à 0,90, classée fraude" width="100%">
-</p>
+### Dossier 1 : le grand écart
+
+> À 9 h, un numéro appelle depuis Casablanca. À 15 h 50, le même numéro appelle depuis Paris.
+
+<details>
+<summary><b>Fraude ou client ordinaire ? Voir le verdict</b></summary>
+<br>
+
+**Client ordinaire.** Il a pris l'avion. Le score monte à l'arrivée, reste sous le seuil, puis retombe.
+
+<img src="docs/images/dossier_traveller.svg" alt="Score du voyageur : maximum 0,21, aucune alerte" width="100%">
+
+[Rejouer ce dossier dans la démo](https://amine-labscraft.github.io/telecom-fraud-detection/?scenario=traveller)
+
+</details>
+
+### Dossier 2 : quarante minutes
+
+> À 17 h, un numéro appelle un proche depuis Casablanca. À 17 h 40, il envoie des SMS à des inconnus depuis Paris.
+
+<details>
+<summary><b>Fraude ou client ordinaire ? Voir le verdict</b></summary>
+<br>
+
+**Fraude : c'est un SIM swap.** Personne ne parcourt 1 900 km en 40 minutes. Quelqu'un d'autre utilise le numéro, et l'alerte part dès le premier SMS.
+
+<img src="docs/images/dossier_swap.svg" alt="Score du SIM swap : alerte à l'événement 2 sur 8" width="100%">
+
+[Rejouer ce dossier dans la démo](https://amine-labscraft.github.io/telecom-fraud-detection/?scenario=swap)
+
+</details>
+
+### Dossier 3 : l'insomniaque
+
+> À 2 h du matin, une ligne appelle un numéro en Guinée. Puis elle recommence toutes les six minutes, douze fois.
+
+<details>
+<summary><b>Fraude ou client ordinaire ? Voir le verdict</b></summary>
+<br>
+
+**Fraude aux numéros surtaxés (IRSF).** La ligne est piratée et chaque minute d'appel rapporte au fraudeur. L'alerte part au deuxième appel.
+
+<img src="docs/images/dossier_irsf.svg" alt="Score des appels surtaxés : alerte à l'événement 2 sur 12" width="100%">
+
+[Rejouer ce dossier dans la démo](https://amine-labscraft.github.io/telecom-fraud-detection/?scenario=irsf)
+
+</details>
+
+### Dossier 4 : les faux jumeaux
+
+> Deux numéros envoient des SMS à la chaîne : le premier toutes les 20 secondes, le second toutes les 40 secondes. L'un des deux est honnête.
+
+<details>
+<summary><b>Lequel est le fraudeur ? Voir le verdict</b></summary>
+<br>
+
+**Le premier.** C'est une campagne d'hameçonnage. Le second est une entreprise qui prévient ses clients.
+
+C'est aussi un piège pour le modèle. Il soupçonne les deux au sixième message, puis il innocente l'entreprise après quatre fausses alertes. Voilà pourquoi la décision finale revient à un humain.
+
+<img src="docs/images/dossier_sms.svg" alt="Score de la campagne de SMS frauduleux : alerte à l'événement 6 sur 40, score final 0,90" width="100%">
+
+<img src="docs/images/dossier_company.svg" alt="Score de l'entreprise : fausse alerte pendant 4 événements, score final 0,15" width="100%">
+
+Rejouer dans la démo : [la campagne](https://amine-labscraft.github.io/telecom-fraud-detection/?scenario=sms) ou [l'entreprise](https://amine-labscraft.github.io/telecom-fraud-detection/?scenario=company)
+
+</details>
+
+## Et sur tout le trafic de test ?
+
+Quatre dossiers choisis ne prouvent rien. Voici les appels et SMS des trois dernières semaines, que le modèle n'avait jamais vues :
+
+<table align="center">
+  <tr>
+    <td align="center" width="260"><h3>51 sur 56</h3>attaques signalées<br>au moins une fois</td>
+    <td align="center" width="260"><h3>0,86 %</h3>des événements légitimes<br>signalés à tort</td>
+    <td align="center" width="260"><h3>7,4 ms</h3>de calcul médian<br>par événement</td>
+  </tr>
+</table>
+
+Le détail, avec les points faibles, est dans les [résultats](#résultats).
 
 ## Démo interactive
 
-**[Ouvrir la démo dans le navigateur](https://amine-labscraft.github.io/telecom-fraud-detection/)**, sans rien installer.
+**[Ouvrir la démo dans le navigateur](https://amine-labscraft.github.io/telecom-fraud-detection/)**, sans rien installer. Elle rejoue six scénarios avec les scores du modèle : lecture, pause et retour sur chaque événement. Son code HTML, CSS et JavaScript est dans [`docs/`](docs/index.html).
 
-Elle rejoue cinq scénarios avec les scores du modèle : lecture, pause et retour sur chaque événement. Son code HTML, CSS et JavaScript est dans [`docs/`](docs/index.html).
-
-Pour noter **vos propres événements**, lancez le [tableau de bord](#démarrage-rapide), relié au modèle :
+Pour noter **vos propres événements**, [installez le projet](#démarrage-rapide) et ouvrez son tableau de bord, relié au modèle :
 
 ![Tableau de bord TelecomGuard](docs/images/tableau_de_bord.jpg)
 
@@ -82,7 +161,13 @@ Un classifieur ne reconnaît que ce qu'il a appris. Pour simuler une fraude nouv
 
 L'ensemble d'anomalies rattrape toutes les attaques IRSF et une partie des autres. **Une SIM volée d'un genre nouveau passerait inaperçue** : son comportement ressemble trop à celui d'un client actif la nuit.
 
-### Apport du graphe
+### Les complices se trahissent par leurs liens
+
+Pris un par un, les comptes d'un réseau de fraude semblent presque ordinaires. Reliés, ils dessinent une boucle où l'argent tourne.
+
+<p align="center">
+  <img src="docs/images/reseau.svg" alt="Schéma animé : six comptes bleus deviennent rouges quand la boucle d'argent qui les relie apparaît" width="100%">
+</p>
 
 GraphSAGE évalue chaque semaine le risque de chaque compte. Le même réseau, privé des liens entre comptes, sert de témoin : la précision moyenne passe de 0,81 à 0,91 grâce aux relations.
 

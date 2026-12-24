@@ -59,6 +59,10 @@ function conclusion() {
   if (current < total - 1) return "";
   const first = scenario.events.findIndex((e) => e.decision !== "NORMAL");
   if (first < 0) return `Aucune alerte sur ${total} événements : ce client n'est pas dérangé.`;
+  if (!scenario.fraud) {
+    const alerts = scenario.events.filter((e) => e.decision !== "NORMAL").length;
+    return `Fausse alerte : ${alerts} événements signalés à tort, puis le modèle change d'avis.`;
+  }
   return `Première alerte dès l'événement ${first + 1} sur ${total}.`;
 }
 
@@ -122,4 +126,5 @@ $("chart").onpointermove = (event) => {
   show(Math.round(((position - AREA.left) / (AREA.right - AREA.left)) * (scenario.events.length - 1)));
   stop();
 };
-choose(scenarios.find((item) => item.id === "sms"));
+const asked = new URLSearchParams(location.search).get("scenario");
+choose(scenarios.find((item) => item.id === asked) || scenarios.find((item) => item.id === "sms"));

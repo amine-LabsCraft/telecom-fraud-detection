@@ -856,6 +856,336 @@ window.DEMO = {
      "rules": []
     }
    ]
+  },
+  {
+   "id": "company",
+   "name": "Entreprise pressée",
+   "story": "Une entreprise prévient ses clients par SMS, un toutes les 40 secondes.",
+   "fraud": false,
+   "events": [
+    {
+     "minute": 0.0,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0025,
+     "anomaly": 0.1035,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 0.67,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0147,
+     "anomaly": 0.1062,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 1.33,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.1513,
+     "anomaly": 0.1909,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 2.0,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.2786,
+     "anomaly": 0.2337,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 2.67,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.3321,
+     "anomaly": 0.2506,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 3.33,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.3689,
+     "anomaly": 0.2564,
+     "decision": "FRAUD",
+     "rules": []
+    },
+    {
+     "minute": 4.0,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.3134,
+     "anomaly": 0.2616,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 4.67,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.3732,
+     "anomaly": 0.2699,
+     "decision": "FRAUD",
+     "rules": []
+    },
+    {
+     "minute": 5.33,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.3732,
+     "anomaly": 0.2625,
+     "decision": "FRAUD",
+     "rules": []
+    },
+    {
+     "minute": 6.0,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.3732,
+     "anomaly": 0.2565,
+     "decision": "FRAUD",
+     "rules": []
+    },
+    {
+     "minute": 6.67,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.2047,
+     "anomaly": 0.2492,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 7.33,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.1266,
+     "anomaly": 0.2424,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 8.0,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.111,
+     "anomaly": 0.2366,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 8.67,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0975,
+     "anomaly": 0.2305,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 9.33,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0896,
+     "anomaly": 0.2233,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 10.0,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0771,
+     "anomaly": 0.2143,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 10.67,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0744,
+     "anomaly": 0.2049,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 11.33,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0744,
+     "anomaly": 0.1949,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 12.0,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0744,
+     "anomaly": 0.1942,
+     "decision": "NORMAL",
+     "rules": []
+    },
+    {
+     "minute": 12.67,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0744,
+     "anomaly": 0.1943,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    },
+    {
+     "minute": 13.33,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0776,
+     "anomaly": 0.194,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    },
+    {
+     "minute": 14.0,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.0874,
+     "anomaly": 0.1953,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    },
+    {
+     "minute": 14.67,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.136,
+     "anomaly": 0.1954,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    },
+    {
+     "minute": 15.33,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.136,
+     "anomaly": 0.1953,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    },
+    {
+     "minute": 16.0,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.136,
+     "anomaly": 0.196,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    },
+    {
+     "minute": 16.67,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.136,
+     "anomaly": 0.1976,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    },
+    {
+     "minute": 17.33,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.136,
+     "anomaly": 0.1978,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    },
+    {
+     "minute": 18.0,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.136,
+     "anomaly": 0.1987,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    },
+    {
+     "minute": 18.67,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.1369,
+     "anomaly": 0.1998,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    },
+    {
+     "minute": 19.33,
+     "type": "sms",
+     "country": "MA",
+     "place": "Casablanca",
+     "score": 0.1527,
+     "anomaly": 0.2013,
+     "decision": "NORMAL",
+     "rules": [
+      "MASS_SMS"
+     ]
+    }
+   ]
   }
  ]
 };

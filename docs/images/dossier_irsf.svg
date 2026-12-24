@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img">
+<title>Numéros surtaxés : Alerte à l'événement 2 sur 12</title>
+<style>
+.bg { fill: #ffffff; } .line { stroke: #257de0; } .grid { stroke: #e4e4e4; }
+.limit { stroke: #b3261e; } .fraud { fill: #b3261e; } .ok { fill: #257de0; }
+.ink { fill: #191919; } .muted { fill: #666666; } .ring { stroke: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #191919; } .line { stroke: #338ced; } .grid { stroke: #3a3a3a; }
+  .limit { stroke: #ff8a80; } .fraud { fill: #ff8a80; } .ok { fill: #338ced; }
+  .ink { fill: #f1f1f1; } .muted { fill: #a8a8a8; } .ring { stroke: #191919; }
+}
+text { font: 17px "Segoe UI", system-ui, sans-serif; }
+.title { font-size: 23px; font-weight: 600; }
+.line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; }
+.grid, .limit { stroke-width: 1; } .limit { stroke-dasharray: 6 5; } .ring { stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .line { animation: draw 10s linear infinite; }
+  .verdict { animation: reveal 10s linear infinite; }
+}
+@keyframes draw { 0% { stroke-dashoffset: 1; } 50%, 100% { stroke-dashoffset: 0; } }
+@keyframes reveal { 0%, 50% { opacity: 0; } 54%, 100% { opacity: 1; } }
+</style>
+<rect class="bg" width="800" height="260" rx="12"/>
+<text class="ink title" x="24" y="44">Numéros surtaxés</text>
+<path class="grid" d="M60 230h700"/><text class="muted" x="50" y="235" text-anchor="end">0</text><path class="grid" d="M60 80h700"/><text class="muted" x="50" y="85" text-anchor="end">1</text>
+<path class="limit" d="M60 175.2h700"/>
+<text class="muted" x="760" y="167.2" text-anchor="end">Seuil</text>
+<path class="line" pathLength="1" d="M60.0 206.6 L123.6 104.2 L187.3 87.5 L250.9 80.8 L314.5 80.4 L378.2 80.2 L441.8 80.1 L505.5 80.1 L569.1 80.1 L632.7 80.1 L696.4 80.1 L760.0 80.1"/>
+<g class="verdict"><circle class="fraud ring" cx="123.6" cy="104.2" r="6"/><circle class="fraud ring" cx="187.3" cy="87.5" r="6"/><circle class="fraud ring" cx="250.9" cy="80.8" r="6"/><circle class="fraud ring" cx="314.5" cy="80.4" r="6"/><circle class="fraud ring" cx="378.2" cy="80.2" r="6"/><circle class="fraud ring" cx="441.8" cy="80.1" r="6"/><circle class="fraud ring" cx="505.5" cy="80.1" r="6"/><circle class="fraud ring" cx="569.1" cy="80.1" r="6"/><circle class="fraud ring" cx="632.7" cy="80.1" r="6"/><circle class="fraud ring" cx="696.4" cy="80.1" r="6"/><circle class="fraud ring" cx="760.0" cy="80.1" r="6"/>
+<text class="ink title" x="760" y="44" text-anchor="end">Alerte à l'événement 2 sur 12</text></g>
+</svg>

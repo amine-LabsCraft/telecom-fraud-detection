@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img">
+<title>Entreprise pressée : Fausse alerte pendant 4 événements</title>
+<style>
+.bg { fill: #ffffff; } .line { stroke: #257de0; } .grid { stroke: #e4e4e4; }
+.limit { stroke: #b3261e; } .fraud { fill: #b3261e; } .ok { fill: #257de0; }
+.ink { fill: #191919; } .muted { fill: #666666; } .ring { stroke: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #191919; } .line { stroke: #338ced; } .grid { stroke: #3a3a3a; }
+  .limit { stroke: #ff8a80; } .fraud { fill: #ff8a80; } .ok { fill: #338ced; }
+  .ink { fill: #f1f1f1; } .muted { fill: #a8a8a8; } .ring { stroke: #191919; }
+}
+text { font: 17px "Segoe UI", system-ui, sans-serif; }
+.title { font-size: 23px; font-weight: 600; }
+.line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; }
+.grid, .limit { stroke-width: 1; } .limit { stroke-dasharray: 6 5; } .ring { stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .line { animation: draw 10s linear infinite; }
+  .verdict { animation: reveal 10s linear infinite; }
+}
+@keyframes draw { 0% { stroke-dashoffset: 1; } 50%, 100% { stroke-dashoffset: 0; } }
+@keyframes reveal { 0%, 50% { opacity: 0; } 54%, 100% { opacity: 1; } }
+</style>
+<rect class="bg" width="800" height="260" rx="12"/>
+<text class="ink title" x="24" y="44">Entreprise pressée</text>
+<path class="grid" d="M60 230h700"/><text class="muted" x="50" y="235" text-anchor="end">0</text><path class="grid" d="M60 80h700"/><text class="muted" x="50" y="85" text-anchor="end">1</text>
+<path class="limit" d="M60 175.2h700"/>
+<text class="muted" x="760" y="167.2" text-anchor="end">Seuil</text>
+<path class="line" pathLength="1" d="M60.0 229.6 L84.1 227.8 L108.3 207.3 L132.4 188.2 L156.6 180.2 L180.7 174.7 L204.8 183.0 L229.0 174.0 L253.1 174.0 L277.2 174.0 L301.4 199.3 L325.5 211.0 L349.7 213.3 L373.8 215.4 L397.9 216.6 L422.1 218.4 L446.2 218.8 L470.3 218.8 L494.5 218.8 L518.6 218.8 L542.8 218.4 L566.9 216.9 L591.0 209.6 L615.2 209.6 L639.3 209.6 L663.4 209.6 L687.6 209.6 L711.7 209.6 L735.9 209.5 L760.0 207.1"/>
+<g class="verdict"><circle class="fraud ring" cx="180.7" cy="174.7" r="6"/><circle class="fraud ring" cx="229.0" cy="174.0" r="6"/><circle class="fraud ring" cx="253.1" cy="174.0" r="6"/><circle class="fraud ring" cx="277.2" cy="174.0" r="6"/><circle class="ok ring" cx="760.0" cy="207.1" r="6"/>
+<text class="ink title" x="760" y="44" text-anchor="end">Fausse alerte pendant 4 événements</text></g>
+</svg>
