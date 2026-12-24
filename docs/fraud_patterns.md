@@ -1,8 +1,7 @@
 # Telecom Fraud Patterns — Morocco Mobile Context
-**Operator Context:** Maroc Telecom / Orange Maroc
+**Context:** Hypothetical Moroccan mobile operator
 **Document Version:** 1.0
 **Last Updated:** 2026-03-16
-**Classification:** Internal — Fraud Intelligence
 
 ---
 
@@ -27,7 +26,7 @@ This document defines the operational fraud hypothesis framework for the mobile 
 
 ### 1.1 Behavioral Signature
 
-SIM swap fraud involves an attacker convincing the operator's customer service (via social engineering) or exploiting porting processes to transfer a victim's phone number to an attacker-controlled SIM card. Post-swap, the attacker uses the hijacked number for OTP interception (banking, mobile money), account takeovers, and fraud. In Morocco, Orange Money and CIH Bank OTPs are primary targets.
+SIM swap fraud involves an attacker convincing the operator's customer service (via social engineering) or exploiting porting processes to transfer a victim's phone number to an attacker-controlled SIM card. Post-swap, the attacker uses the hijacked number for OTP interception (banking, mobile money), account takeovers, and fraud. In Morocco, mobile money and CIH Bank OTPs are primary targets.
 
 **Attack Lifecycle:**
 1. **Reconnaissance:** Attacker gathers victim's personal information (CNIE number, address) via social media or phishing
@@ -94,7 +93,7 @@ new_incoming_edge_count_1h > 5 (OTP senders)
 
 ### 2.1 Behavioral Signature
 
-Fraudulent SMS campaigns originate from compromised SIM cards or bulk SMS accounts. In Morocco, attackers impersonate Bank Al-Maghrib, Maroc Telecom, Orange Maroc, or government services (CNSS, DGI). The goal is credential harvesting, premium rate number subscription, or malware distribution. A single fraudulent SIM card can send 500–2000 SMS in under 30 minutes before operators detect and block.
+Fraudulent SMS campaigns originate from compromised SIM cards or bulk SMS accounts. In Morocco, attackers impersonate Bank Al-Maghrib, mobile operators, or government services (CNSS, DGI). The goal is credential harvesting, premium rate number subscription, or malware distribution. A single fraudulent SIM card can send 500–2000 SMS in under 30 minutes before operators detect and block.
 
 **Campaign Patterns:**
 - **Spray campaigns:** Broadcast identical message to sequential MSISDNs (+212XXXXXXXXX incrementing)
@@ -226,11 +225,11 @@ temporal_edge_synchronization_score > 0.7
 
 ---
 
-## 4. Abnormal Mobile Money Transfers (Orange Money / Cash Plus Patterns)
+## 4. Abnormal Mobile Money Transfers (Operator Wallet / Cash Plus Patterns)
 
 ### 4.1 Behavioral Signature
 
-Mobile money fraud in Morocco exploits Orange Money (Maroc Telecom), Cash Plus, and Wafacash platforms. Fraud patterns include: mule account chains, smurfing (splitting large transfers into smaller ones below monitoring thresholds), and account takeover transfers followed by rapid cash-out. The 5000 MAD threshold is significant as it triggers enhanced monitoring in most platforms.
+Mobile money fraud in Morocco exploits operator wallets, Cash Plus, and Wafacash platforms. Fraud patterns include: mule account chains, smurfing (splitting large transfers into smaller ones below monitoring thresholds), and account takeover transfers followed by rapid cash-out. The 5000 MAD threshold is significant as it triggers enhanced monitoring in most platforms.
 
 **Mobile Money Fraud Patterns:**
 - **Account Takeover + Drain:** Compromised credentials → transfer all balance → instant cash-out
@@ -476,7 +475,7 @@ temporal_synchronization_entropy < 0.3
 | Source | Latency | Coverage |
 |---|---|---|
 | CDR (voice/SMS/data) | Real-time (< 1s via Kafka) | All events |
-| Mobile money transactions | Real-time (< 500ms) | Orange Money, Cash Plus |
+| Mobile money transactions | Real-time (< 500ms) | Operator wallets, Cash Plus |
 | IMEI/device registry | Batch (hourly) | All registered devices |
 | Cell tower logs | Real-time | All cell towers |
 | Customer profile (CRM) | Batch (daily) | Registered customers |
