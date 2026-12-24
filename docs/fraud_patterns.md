@@ -26,7 +26,7 @@ This document defines the operational fraud hypothesis framework for the mobile 
 
 ### 1.1 Behavioral Signature
 
-SIM swap fraud involves an attacker convincing the operator's customer service (via social engineering) or exploiting porting processes to transfer a victim's phone number to an attacker-controlled SIM card. Post-swap, the attacker uses the hijacked number for OTP interception (banking, mobile money), account takeovers, and fraud. In Morocco, mobile money and CIH Bank OTPs are primary targets.
+SIM swap fraud involves an attacker convincing the operator's customer service (via social engineering) or exploiting porting processes to transfer a victim's phone number to an attacker-controlled SIM card. Post-swap, the attacker uses the hijacked number for OTP interception (banking, mobile money), account takeovers, and fraud. In Morocco, mobile money and banking OTPs are primary targets.
 
 **Attack Lifecycle:**
 1. **Reconnaissance:** Attacker gathers victim's personal information (CNIE number, address) via social media or phishing
@@ -93,7 +93,7 @@ new_incoming_edge_count_1h > 5 (OTP senders)
 
 ### 2.1 Behavioral Signature
 
-Fraudulent SMS campaigns originate from compromised SIM cards or bulk SMS accounts. In Morocco, attackers impersonate Bank Al-Maghrib, mobile operators, or government services (CNSS, DGI). The goal is credential harvesting, premium rate number subscription, or malware distribution. A single fraudulent SIM card can send 500–2000 SMS in under 30 minutes before operators detect and block.
+Fraudulent SMS campaigns originate from compromised SIM cards or bulk SMS accounts. In Morocco, attackers impersonate banks, mobile operators, or government services (CNSS, DGI). The goal is credential harvesting, premium rate number subscription, or malware distribution. A single fraudulent SIM card can send 500–2000 SMS in under 30 minutes before operators detect and block.
 
 **Campaign Patterns:**
 - **Spray campaigns:** Broadcast identical message to sequential MSISDNs (+212XXXXXXXXX incrementing)
@@ -225,11 +225,11 @@ temporal_edge_synchronization_score > 0.7
 
 ---
 
-## 4. Abnormal Mobile Money Transfers (Operator Wallet / Cash Plus Patterns)
+## 4. Abnormal Mobile Money Transfers (Mobile Wallet / Cash Transfer Patterns)
 
 ### 4.1 Behavioral Signature
 
-Mobile money fraud in Morocco exploits operator wallets, Cash Plus, and Wafacash platforms. Fraud patterns include: mule account chains, smurfing (splitting large transfers into smaller ones below monitoring thresholds), and account takeover transfers followed by rapid cash-out. The 5000 MAD threshold is significant as it triggers enhanced monitoring in most platforms.
+Mobile money fraud in Morocco exploits mobile wallets and cash transfer services. Fraud patterns include: mule account chains, smurfing (splitting large transfers into smaller ones below monitoring thresholds), and account takeover transfers followed by rapid cash-out. The 5000 MAD threshold is significant as it triggers enhanced monitoring in most platforms.
 
 **Mobile Money Fraud Patterns:**
 - **Account Takeover + Drain:** Compromised credentials → transfer all balance → instant cash-out
@@ -290,7 +290,7 @@ amount_conservation_ratio > 0.95
 **Response Actions:**
 - Transaction hold (up to 24h for amounts >10,000 MAD)
 - Mandatory agent verification for cash-out > 5,000 MAD
-- AML report filing for confirmed cases (Bank Al-Maghrib requirement)
+- AML report filing for confirmed cases (regulatory requirement)
 
 ---
 
@@ -362,7 +362,7 @@ new_edge_ratio_7d > 0.95
 
 ### 6.1 Behavioral Signature
 
-Fraud rings are the most sophisticated fraud type — coordinated groups of 5–50 accounts working together to generate fraudulent revenue or launder money. In Morocco, rings typically operate from specific geographic areas (Hay Mohammadi in Casablanca, Sidi Moumen) with insider operator access. Detection requires graph analysis — individual accounts appear normal but exhibit coordinated anomalies.
+Fraud rings are the most sophisticated fraud type — coordinated groups of 5–50 accounts working together to generate fraudulent revenue or launder money. Detection requires graph analysis — individual accounts appear normal but exhibit coordinated anomalies.
 
 **Ring Structures:**
 - **Hub-and-spoke:** One orchestrator coordinates multiple mules
@@ -475,7 +475,7 @@ temporal_synchronization_entropy < 0.3
 | Source | Latency | Coverage |
 |---|---|---|
 | CDR (voice/SMS/data) | Real-time (< 1s via Kafka) | All events |
-| Mobile money transactions | Real-time (< 500ms) | Operator wallets, Cash Plus |
+| Mobile money transactions | Real-time (< 500ms) | Mobile wallets, cash transfer services |
 | IMEI/device registry | Batch (hourly) | All registered devices |
 | Cell tower logs | Real-time | All cell towers |
 | Customer profile (CRM) | Batch (daily) | Registered customers |
