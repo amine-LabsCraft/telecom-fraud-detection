@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img">
+<title>75 attaques sur 80 repérées pendant les semaines de test</title>
+<style>
+text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 22px; fill: #ffffff; }
+.soft { fill: #c4d3e6; }
+
+.dot { fill: none; stroke: #7f97b3; stroke-width: 2; }
+.caught { fill: #ff7b70; stroke: #ff7b70; }
+@media (prefers-reduced-motion: no-preference) {
+  .caught { animation: light 10s linear infinite both; }
+}
+@keyframes light {
+  0%, 4% { fill: #0f1f33; stroke: #7f97b3; }
+  7%, 94% { fill: #ff7b70; stroke: #ff7b70; }
+  100% { fill: #0f1f33; stroke: #7f97b3; }
+}
+</style>
+<defs><clipPath id="card"><rect width="800" height="360" rx="14"/></clipPath></defs>
+<g clip-path="url(#card)">
+<rect width="800" height="360" fill="#0f1f33"/>
+<circle class="dot" cx="34" cy="37" r="8" style="fill:#ff7b70;stroke:#ff7b70"/>
+<text class="soft" x="52" y="45">Attaque repérée</text>
+<circle class="dot" cx="244" cy="37" r="8"/>
+<text class="soft" x="262" y="45">Attaque manquée</text>
+<text x="26" y="106">Numéros surtaxés (IRSF)</text>
+<circle class="dot caught" style="animation-delay:0.00s" cx="292" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:0.14s" cx="313" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:0.28s" cx="334" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:0.42s" cx="355" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:0.56s" cx="376" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:0.70s" cx="397" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:0.84s" cx="418" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:0.98s" cx="439" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:1.12s" cx="460" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:1.26s" cx="481" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:1.40s" cx="502" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:1.54s" cx="523" cy="98" r="8"/>
+<circle class="dot caught" style="animation-delay:1.68s" cx="544" cy="98" r="8"/>
+<text x="774" y="106" text-anchor="end">13 sur 13</text>
+<text x="26" y="144">Mobile money</text>
+<circle class="dot caught" style="animation-delay:0.00s" cx="292" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:0.14s" cx="313" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:0.28s" cx="334" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:0.42s" cx="355" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:0.56s" cx="376" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:0.70s" cx="397" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:0.84s" cx="418" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:0.98s" cx="439" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:1.12s" cx="460" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:1.26s" cx="481" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:1.40s" cx="502" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:1.54s" cx="523" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:1.68s" cx="544" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:1.82s" cx="565" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:1.96s" cx="586" cy="136" r="8"/>
+<circle class="dot caught" style="animation-delay:2.10s" cx="607" cy="136" r="8"/>
+<text x="774" y="144" text-anchor="end">16 sur 16</text>
+<text x="26" y="182">Complices, appels</text>
+<circle class="dot caught" style="animation-delay:0.00s" cx="292" cy="174" r="8"/>
+<circle class="dot caught" style="animation-delay:0.14s" cx="313" cy="174" r="8"/>
+<circle class="dot caught" style="animation-delay:0.28s" cx="334" cy="174" r="8"/>
+<circle class="dot caught" style="animation-delay:0.42s" cx="355" cy="174" r="8"/>
+<circle class="dot caught" style="animation-delay:0.56s" cx="376" cy="174" r="8"/>
+<circle class="dot caught" style="animation-delay:0.70s" cx="397" cy="174" r="8"/>
+<circle class="dot caught" style="animation-delay:0.84s" cx="418" cy="174" r="8"/>
+<circle class="dot caught" style="animation-delay:0.98s" cx="439" cy="174" r="8"/>
+<text x="774" y="182" text-anchor="end">8 sur 8</text>
+<text x="26" y="220">Complices, transferts</text>
+<circle class="dot caught" style="animation-delay:0.00s" cx="292" cy="212" r="8"/>
+<circle class="dot caught" style="animation-delay:0.14s" cx="313" cy="212" r="8"/>
+<circle class="dot caught" style="animation-delay:0.28s" cx="334" cy="212" r="8"/>
+<circle class="dot caught" style="animation-delay:0.42s" cx="355" cy="212" r="8"/>
+<circle class="dot caught" style="animation-delay:0.56s" cx="376" cy="212" r="8"/>
+<circle class="dot caught" style="animation-delay:0.70s" cx="397" cy="212" r="8"/>
+<circle class="dot caught" style="animation-delay:0.84s" cx="418" cy="212" r="8"/>
+<circle class="dot caught" style="animation-delay:0.98s" cx="439" cy="212" r="8"/>
+<text x="774" y="220" text-anchor="end">8 sur 8</text>
+<text x="26" y="258">SIM volée</text>
+<circle class="dot caught" style="animation-delay:0.00s" cx="292" cy="250" r="8"/>
+<circle class="dot caught" style="animation-delay:0.14s" cx="313" cy="250" r="8"/>
+<circle class="dot caught" style="animation-delay:0.28s" cx="334" cy="250" r="8"/>
+<circle class="dot caught" style="animation-delay:0.42s" cx="355" cy="250" r="8"/>
+<circle class="dot caught" style="animation-delay:0.56s" cx="376" cy="250" r="8"/>
+<circle class="dot caught" style="animation-delay:0.70s" cx="397" cy="250" r="8"/>
+<circle class="dot caught" style="animation-delay:0.84s" cx="418" cy="250" r="8"/>
+<circle class="dot caught" style="animation-delay:0.98s" cx="439" cy="250" r="8"/>
+<circle class="dot caught" style="animation-delay:1.12s" cx="460" cy="250" r="8"/>
+<circle class="dot caught" style="animation-delay:1.26s" cx="481" cy="250" r="8"/>
+<circle class="dot" cx="502" cy="250" r="8"/>
+<text x="774" y="258" text-anchor="end">10 sur 11</text>
+<text x="26" y="296">SIM swap</text>
+<circle class="dot caught" style="animation-delay:0.00s" cx="292" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:0.14s" cx="313" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:0.28s" cx="334" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:0.42s" cx="355" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:0.56s" cx="376" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:0.70s" cx="397" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:0.84s" cx="418" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:0.98s" cx="439" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:1.12s" cx="460" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:1.26s" cx="481" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:1.40s" cx="502" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:1.54s" cx="523" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:1.68s" cx="544" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:1.82s" cx="565" cy="288" r="8"/>
+<circle class="dot caught" style="animation-delay:1.96s" cx="586" cy="288" r="8"/>
+<circle class="dot" cx="607" cy="288" r="8"/>
+<circle class="dot" cx="628" cy="288" r="8"/>
+<circle class="dot" cx="649" cy="288" r="8"/>
+<text x="774" y="296" text-anchor="end">15 sur 18</text>
+<text x="26" y="334">Campagne de SMS</text>
+<circle class="dot caught" style="animation-delay:0.00s" cx="292" cy="326" r="8"/>
+<circle class="dot caught" style="animation-delay:0.14s" cx="313" cy="326" r="8"/>
+<circle class="dot caught" style="animation-delay:0.28s" cx="334" cy="326" r="8"/>
+<circle class="dot caught" style="animation-delay:0.42s" cx="355" cy="326" r="8"/>
+<circle class="dot caught" style="animation-delay:0.56s" cx="376" cy="326" r="8"/>
+<circle class="dot" cx="397" cy="326" r="8"/>
+<text x="774" y="334" text-anchor="end">5 sur 6</text>
+</g>
+</svg>

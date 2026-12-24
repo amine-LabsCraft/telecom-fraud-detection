@@ -150,9 +150,11 @@ Voici ce que verrait une équipe antifraude sur les appels et SMS :
 
 ### Attaques détectées
 
-Une attaque compte plusieurs événements. Il suffit d'une alerte pour que l'analyste ouvre le dossier.
+Chaque point est une attaque des semaines de test. Il s'allume si au moins une alerte a été levée, car une seule suffit pour que l'analyste ouvre le dossier.
 
-![Attaques détectées par type de fraude](docs/images/02_attaques_detectees.png)
+<p align="center">
+  <img src="docs/images/attaques.svg" alt="75 attaques sur 80 repérées : IRSF 13 sur 13, mobile money 16 sur 16, complices par appels 8 sur 8, complices par transferts 8 sur 8, SIM volée 10 sur 11, SIM swap 15 sur 18, campagne de SMS 5 sur 6" width="100%">
+</p>
 
 ### Fraudes jamais vues
 
@@ -175,6 +177,14 @@ GraphSAGE évalue chaque semaine le risque de chaque compte. Le même réseau, p
 ![Précision et rappel avec et sans les liens du graphe](docs/images/04_graphe.png)
 
 ## Architecture
+
+Suivez un appel de dix minutes vers la Guinée, du réseau jusqu'à la décision :
+
+<p align="center">
+  <img src="docs/images/trajet.svg" alt="Schéma animé : l'appel est comparé à son historique sur 24 heures, reçoit un score de 0,887 du classifieur et de 0,256 des détecteurs d'anomalies, puis la décision FRAUD" width="100%">
+</p>
+
+C'est l'[exemple de l'API](#api), avec ses vrais scores. Voici maintenant toute la machine, de l'entraînement aux alertes :
 
 ```mermaid
 flowchart LR
@@ -199,6 +209,12 @@ flowchart LR
 | GraphSAGE | Risque hebdomadaire du compte, renvoyé à titre d'information. Il ne change pas la décision. |
 
 ## Démarrage rapide
+
+Deux commandes suffisent une fois le projet installé : `train`, puis `serve`.
+
+<p align="center">
+  <img src="docs/images/terminal.svg" alt="Terminal animé, extraits : telecomguard train affiche les scores, telecomguard serve démarre l'API sur le port 8000" width="100%">
+</p>
 
 ### Avec Python
 
@@ -323,7 +339,7 @@ src/telecomguard/
 └── cli.py           commandes train, serve, produce, worker
 ```
 
-Les scores de la démo et l'animation se régénèrent après un entraînement avec `python tools/build_demo.py`.
+Après un entraînement, `python tools/build_demo.py` régénère la démo, la bannière et les dossiers. `python tools/build_visuals.py` redessine les animations des résultats, du trajet et du terminal à partir de `docs/metrics.json`.
 
 </details>
 

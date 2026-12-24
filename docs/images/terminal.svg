@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 230" role="img">
+<title>Terminal : telecomguard train affiche les scores, telecomguard serve démarre l'API</title>
+<style>
+text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 22px; fill: #ffffff; }
+.soft { fill: #c4d3e6; }
+
+.code { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; font-size: 20px;
+  white-space: pre; }
+.prompt { fill: #ff9a91; }
+.cover { fill: #0f1f33; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .c0 { animation: type0 11s infinite; }
+  .p0 { animation: show0 11s linear infinite; }
+  .t1 { animation: show1 11s linear infinite; }
+  .c2 { animation: type2 11s infinite; }
+  .p2 { animation: show2 11s linear infinite; }
+  .t3 { animation: show3 11s linear infinite; }
+}
+@keyframes type0 { 0%, 3% { transform: translateX(0); opacity: 1; animation-timing-function: steps(18); } 17%, 99% { transform: translateX(198px); opacity: 1; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes show0 { 0%, 2% { opacity: 0; } 3%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes show1 { 0%, 21% { opacity: 0; } 22%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes type2 { 0%, 32% { transform: translateX(0); opacity: 1; animation-timing-function: steps(18); } 46%, 99% { transform: translateX(198px); opacity: 1; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes show2 { 0%, 31% { opacity: 0; } 32%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes show3 { 0%, 50% { opacity: 0; } 51%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+</style>
+<defs><clipPath id="card"><rect width="800" height="230" rx="14"/></clipPath></defs>
+<g clip-path="url(#card)">
+<rect width="800" height="230" fill="#0f1f33"/>
+<rect width="800" height="44" fill="#1c3654"/>
+<circle cx="26" cy="22" r="7" fill="#7f97b3"/>
+<circle cx="50" cy="22" r="7" fill="#7f97b3"/>
+<circle cx="74" cy="22" r="7" fill="#7f97b3"/>
+<text class="code prompt p0" x="26" y="88">$</text>
+<text class="code t0" x="50" y="88" textLength="198" xml:space="preserve">telecomguard train</text>
+<rect class="cover c0" x="47" y="66" width="750" height="32"/>
+<text class="code soft t1" x="26" y="126" textLength="682" xml:space="preserve">calls         {'roc_auc': 0.9694, 'average_precision': 0.8022}</text>
+<text class="code prompt p2" x="26" y="164">$</text>
+<text class="code t2" x="50" y="164" textLength="198" xml:space="preserve">telecomguard serve</text>
+<rect class="cover c2" x="47" y="142" width="750" height="32"/>
+<text class="code soft t3" x="26" y="202" textLength="440" xml:space="preserve">Uvicorn running on http://127.0.0.1:8000</text>
+</g>
+</svg>
