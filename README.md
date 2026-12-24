@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banniere.svg" alt="TelecomGuard : chaque événement est noté, puis classé normal, à vérifier ou fraude" width="100%">
+  <a href="https://amine-labscraft.github.io/telecom-fraud-detection/"><img src="docs/images/banniere.svg" alt="TelecomGuard : chaque événement est noté, puis classé normal, à vérifier ou fraude" width="100%"></a>
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 <p align="center"><b>
   <a href="#démarrage-rapide">Installer</a> &nbsp;|&nbsp;
-  <a href="#démo-interactive">Démo</a> &nbsp;|&nbsp;
+  <a href="https://amine-labscraft.github.io/telecom-fraud-detection/">Démo</a> &nbsp;|&nbsp;
   <a href="#résultats">Résultats</a> &nbsp;|&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;|&nbsp;
   <a href="#api">API</a> &nbsp;|&nbsp;
@@ -34,7 +34,9 @@ Le score suit le comportement, événement par événement. Celui du voyageur mo
 
 ## Démo interactive
 
-Une page HTML, CSS et JavaScript rejoue cinq scénarios avec les scores du modèle : lecture, pause et retour sur chaque événement. Elle ne demande aucune installation : clonez le dépôt et ouvrez [`docs/index.html`](docs/index.html) dans un navigateur.
+**[Ouvrir la démo dans le navigateur](https://amine-labscraft.github.io/telecom-fraud-detection/)**, sans rien installer.
+
+Elle rejoue cinq scénarios avec les scores du modèle : lecture, pause et retour sur chaque événement. Son code HTML, CSS et JavaScript est dans [`docs/`](docs/index.html).
 
 Pour noter **vos propres événements**, lancez le [tableau de bord](#démarrage-rapide), relié au modèle :
 
