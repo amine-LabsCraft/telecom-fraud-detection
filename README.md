@@ -15,7 +15,8 @@
   <a href="#architecture">Architecture</a> &nbsp;|&nbsp;
   <a href="#démarrage-rapide">Installer</a> &nbsp;|&nbsp;
   <a href="#api">API</a> &nbsp;|&nbsp;
-  <a href="#limites">Limites</a>
+  <a href="#limites">Limites</a> &nbsp;|&nbsp;
+  <a href="#auteur">Auteur</a>
 </b></p>
 
 # TelecomGuard
@@ -345,6 +346,26 @@ Le test Kafka de bout en bout a besoin d'un broker. Il s'active avec `KAFKA_TEST
 
 ## Auteur
 
-**Amine Ait Ali** : [GitHub](https://github.com/amine-LabsCraft), [portfolio](https://amine-aitali-5752.netlify.app/)
+Dernier dossier : qui a construit tout ça ?
 
-Projet sous [licence MIT](LICENSE).
+<p align="center">
+  <a href="https://amine-aitali-5752.netlify.app/"><img src="docs/images/auteur.svg" alt="Fiche animée de l'auteur : Amine Ait Ali, Data &amp; AI Engineer, élève-ingénieur à l'ENSA Khouribga, basé à Casablanca" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://amine-aitali-5752.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-1f6fc9?style=for-the-badge" alt="Portfolio" height="34"></a>
+  <a href="https://www.linkedin.com/in/amine-data-engineer"><img src="https://img.shields.io/badge/LinkedIn-1c3654?style=for-the-badge" alt="LinkedIn" height="34"></a>
+  <a href="https://github.com/amine-LabsCraft"><img src="https://img.shields.io/badge/GitHub-1c3654?style=for-the-badge" alt="GitHub" height="34"></a>
+</p>
+
+**D'autres pistes à suivre :**
+
+| Projet | En une phrase |
+|---|---|
+| [LotGuard](https://github.com/amine-LabsCraft/lotguard) | Contrôler la qualité de lots CSV avec des contrats YAML |
+| [MCP-RAG-Server](https://github.com/amine-LabsCraft/MCP-RAG-Server) | Connecter Claude Desktop à une base de données et à des documents internes, en local |
+| [Spotify Data Pipeline](https://github.com/amine-LabsCraft/spotify-data-pipeline) | Suivre des données Spotify de bout en bout avec Azure et Databricks |
+
+Une question, une idée ou un scénario de fraude à ajouter ? [Ouvrez une issue](https://github.com/amine-LabsCraft/telecom-fraud-detection/issues).
+
+<p align="center"><sub>Projet sous <a href="LICENSE">licence MIT</a></sub></p>
