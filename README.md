@@ -24,7 +24,7 @@ Les modèles apprennent sur les semaines 1 à 8, les seuils sont fixés sur les 
 | Flux de test | Événements | Taux de fraude | ROC-AUC [IC à 95 %] | Précision moyenne (AP) [IC à 95 %] |
 |---|---:|---:|---:|---:|
 | Appels et SMS | 23 567 | 3,9 % | 0,969 [0,954 ; 0,982] | 0,802 [0,684 ; 0,881] |
-| Mobile money | 11 444 | 1,6 % | 0,985 [0,976 ; 0,992] | 0,843 [0,800 ; 0,885] |
+| Mobile money | 11 444 | 1,6 % | 0,985 [0,976 ; 0,993] | 0,843 [0,800 ; 0,885] |
 
 Voici ce que verrait une équipe antifraude sur les appels et SMS :
 
