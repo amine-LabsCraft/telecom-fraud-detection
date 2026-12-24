@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img">
+<title>TelecomGuard : chaque événement est noté, puis classé normal, à vérifier ou fraude</title>
+<style>
+text { font-family: "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+.name { font-size: 58px; font-weight: 700; }
+.tagline { font-size: 23px; fill: #c4d3e6; }
+.label { font-size: 20px; font-weight: 600; }
+.wire { fill: none; stroke: #35506f; stroke-width: 3; }
+.core { fill: #1c3654; stroke: #5aa5f2; stroke-width: 3; }
+.pulse { fill: none; stroke: #5aa5f2; stroke-width: 3; opacity: 0; }
+.dot { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .dot { animation: 8s linear infinite; }
+  .n { animation-name: normal; }
+  .s { animation-name: review; }
+  .f { animation-name: fraud; }
+  .pulse { transform-origin: 800px 165px; animation: pulse 2s ease-out infinite; }
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: .7; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes normal {
+  0% { transform: translate(560px, 165px); opacity: 0; fill: #ffffff; }
+  6% { opacity: 1; }
+  46% { transform: translate(800px, 165px); fill: #ffffff; }
+  50% { fill: #7fd394; }
+  92% { transform: translate(1030px, 75px); opacity: 1; fill: #7fd394; }
+  98%, 100% { transform: translate(1030px, 75px); opacity: 0; fill: #7fd394; }
+}
+@keyframes review {
+  0% { transform: translate(560px, 165px); opacity: 0; fill: #ffffff; }
+  6% { opacity: 1; }
+  46% { transform: translate(800px, 165px); fill: #ffffff; }
+  50% { fill: #f3bd57; }
+  92% { transform: translate(1030px, 165px); opacity: 1; fill: #f3bd57; }
+  98%, 100% { transform: translate(1030px, 165px); opacity: 0; fill: #f3bd57; }
+}
+@keyframes fraud {
+  0% { transform: translate(560px, 165px); opacity: 0; fill: #ffffff; }
+  6% { opacity: 1; }
+  46% { transform: translate(800px, 165px); fill: #ffffff; }
+  50% { fill: #ff8a80; }
+  92% { transform: translate(1030px, 255px); opacity: 1; fill: #ff8a80; }
+  98%, 100% { transform: translate(1030px, 255px); opacity: 0; fill: #ff8a80; }
+}
+</style>
+<rect width="1200" height="320" rx="16" fill="#0f1f33"/>
+<text class="name" x="56" y="150">TelecomGuard</text>
+<text class="tagline" x="58" y="192">La fraude télécom détectée,</text>
+<text class="tagline" x="58" y="222">événement par événement</text>
+<path class="wire" d="M560 165H1030M800 165L1030 75M800 165L1030 255"/>
+<circle class="dot n" r="8" style="animation-delay: -0s"/>
+<circle class="dot n" r="8" style="animation-delay: -1s"/>
+<circle class="dot f" r="8" style="animation-delay: -2s"/>
+<circle class="dot n" r="8" style="animation-delay: -3s"/>
+<circle class="dot s" r="8" style="animation-delay: -4s"/>
+<circle class="dot n" r="8" style="animation-delay: -5s"/>
+<circle class="dot n" r="8" style="animation-delay: -6s"/>
+<circle class="dot f" r="8" style="animation-delay: -7s"/>
+<circle class="pulse" cx="800" cy="165" r="46"/>
+<circle class="core" cx="800" cy="165" r="46"/>
+<text class="label" x="800" y="172" text-anchor="middle">Score</text>
+<circle cx="1030" cy="75" r="10" fill="#7fd394"/><text class="label" x="1054" y="82">Normal</text>
+<circle cx="1030" cy="165" r="10" fill="#f3bd57"/><text class="label" x="1054" y="172">À vérifier</text>
+<circle cx="1030" cy="255" r="10" fill="#ff8a80"/><text class="label" x="1054" y="262">Fraude</text>
+</svg>

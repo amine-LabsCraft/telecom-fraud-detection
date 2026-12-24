@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TelecomGuard : démo interactive</title>
+<meta name="description" content="Rejouez une fraude télécom et regardez le score évoluer, événement par événement.">
+<link rel="stylesheet" href="demo/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>TelecomGuard</h1>
+    <a href="https://github.com/amine-LabsCraft/telecom-fraud-detection">Code sur GitHub</a>
+  </header>
+  <p class="lead">Choisissez un comportement et regardez le modèle se faire une opinion, événement par événement.</p>
+
+  <div class="scenarios" id="scenarios" role="group" aria-label="Scénarios"></div>
+
+  <div class="stage">
+    <section class="chart-card" aria-labelledby="name">
+      <h2 id="name"></h2>
+      <p id="story" class="muted"></p>
+      <svg id="chart" viewBox="0 0 640 300" role="img" aria-labelledby="name"></svg>
+      <p class="legend" id="legend" aria-hidden="true">
+        <span data-decision="NORMAL"><i class="dot"></i>Normal</span>
+        <span data-decision="SUSPICIOUS"><i class="dot review"></i>À vérifier</span>
+        <span data-decision="FRAUD"><i class="diamond"></i>Fraude</span>
+      </p>
+      <div class="controls">
+        <button id="play" class="primary">Pause</button>
+        <label>Événement <output id="position"></output>
+          <input id="slider" type="range" min="1" value="1">
+        </label>
+      </div>
+    </section>
+
+    <section class="verdict" id="verdict" aria-label="Événement en cours">
+      <p id="decision"></p>
+      <p id="score"></p>
+      <dl>
+        <div><dt>Moment</dt><dd id="time"></dd></div>
+        <div><dt>Type</dt><dd id="type"></dd></div>
+        <div><dt>Émis depuis</dt><dd id="place"></dd></div>
+        <div><dt>Signaux</dt><dd id="rules"></dd></div>
+      </dl>
+      <p id="summary" role="status"></p>
+    </section>
+  </div>
+
+  <p class="muted note">Les scores viennent du modèle entraîné. Ils sont calculés à l'avance, sur des scénarios synthétiques choisis pour l'exemple. Pour noter vos propres événements, installez le projet et ouvrez son tableau de bord.</p>
+</main>
+<script src="demo/scenarios.js"></script>
+<script src="demo/app.js"></script>
+</body>
+</html>
