@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" role="img">
+<title>Pièce D : Licence MIT, Code réutilisable</title>
+<style>
+text { font-family: "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+.label { font-size: 21px; fill: #ff9a91; }
+.title { font-size: 38px; font-weight: 700; }
+.sub { font-size: 22px; fill: #c4d3e6; }
+.icon { fill: none; stroke: #7db9f7; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.beam { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .beam { animation: sweep 8s linear 1.5s infinite; }
+  .icon { animation: glow 8s linear 1.5s infinite; }
+}
+@keyframes sweep {
+  0% { transform: translateX(-20px); opacity: .45; }
+  18% { transform: translateX(420px); opacity: .45; }
+  19%, 100% { transform: translateX(420px); opacity: 0; }
+}
+@keyframes glow { 0%, 3% { stroke: #7db9f7; } 7%, 20% { stroke: #ffffff; } 45%, 100% { stroke: #7db9f7; } }
+</style>
+<defs><clipPath id="card"><rect width="400" height="140" rx="14"/></clipPath></defs>
+<g clip-path="url(#card)">
+<rect width="400" height="140" fill="#0f1f33"/>
+<path class="icon" transform="translate(24 40)" d="M12 4H38L50 16V56H12ZM38 4V16H50M21 36L28 43L41 28"/>
+<text class="label" x="108" y="37">Pièce D</text>
+<text class="title" x="106" y="80">Licence MIT</text>
+<text class="sub" x="108" y="113">Code réutilisable</text>
+<rect class="beam" x="-12" width="24" height="140" fill="#5aa5f2"/>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" role="img">
+<title>Pièce A : Portfolio, Études de cas et parcours</title>
+<style>
+text { font-family: "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+.label { font-size: 21px; fill: #ff9a91; }
+.title { font-size: 38px; font-weight: 700; }
+.sub { font-size: 22px; fill: #c4d3e6; }
+.icon { fill: none; stroke: #7db9f7; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.beam { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .beam { animation: sweep 8s linear 0.0s infinite; }
+  .icon { animation: glow 8s linear 0.0s infinite; }
+}
+@keyframes sweep {
+  0% { transform: translateX(-20px); opacity: .45; }
+  18% { transform: translateX(420px); opacity: .45; }
+  19%, 100% { transform: translateX(420px); opacity: 0; }
+}
+@keyframes glow { 0%, 3% { stroke: #7db9f7; } 7%, 20% { stroke: #ffffff; } 45%, 100% { stroke: #7db9f7; } }
+</style>
+<defs><clipPath id="card"><rect width="400" height="140" rx="14"/></clipPath></defs>
+<g clip-path="url(#card)">
+<rect width="400" height="140" fill="#0f1f33"/>
+<path class="icon" transform="translate(24 40)" d="M4 8H56V52H4ZM4 22H56M12 15H13M20 15H21M14 32H30M14 42H24M38 32H48V44H38Z"/>
+<text class="label" x="108" y="37">Pièce A</text>
+<text class="title" x="106" y="80">Portfolio</text>
+<text class="sub" x="108" y="113">Études de cas et parcours</text>
+<rect class="beam" x="-12" width="24" height="140" fill="#5aa5f2"/>
+</g>
+</svg>
