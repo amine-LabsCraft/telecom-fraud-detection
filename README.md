@@ -352,12 +352,6 @@ Dernier dossier : qui a construit tout ça ?
   <a href="https://amine-aitali-5752.netlify.app/"><img src="docs/images/auteur.svg" alt="Fiche animée de l'auteur : Amine Ait Ali, Data &amp; AI Engineer, élève-ingénieur à l'ENSA Khouribga, basé à Casablanca" width="100%"></a>
 </p>
 
-<p align="center">
-  <a href="https://amine-aitali-5752.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-1f6fc9?style=for-the-badge" alt="Portfolio" height="34"></a>
-  <a href="https://www.linkedin.com/in/amine-data-engineer"><img src="https://img.shields.io/badge/LinkedIn-1c3654?style=for-the-badge" alt="LinkedIn" height="34"></a>
-  <a href="https://github.com/amine-LabsCraft"><img src="https://img.shields.io/badge/GitHub-1c3654?style=for-the-badge" alt="GitHub" height="34"></a>
-</p>
-
 **D'autres pistes à suivre :**
 
 | Projet | En une phrase |
@@ -368,4 +362,15 @@ Dernier dossier : qui a construit tout ça ?
 
 Une question, une idée ou un scénario de fraude à ajouter ? [Ouvrez une issue](https://github.com/amine-LabsCraft/telecom-fraud-detection/issues).
 
-<p align="center"><sub>Projet sous <a href="LICENSE">licence MIT</a></sub></p>
+### Affaire classée
+
+Quatre pièces à conviction restent au dossier. Cliquez pour les examiner.
+
+<p align="center">
+  <a href="https://amine-aitali-5752.netlify.app/"><img src="docs/images/piece_portfolio.svg" alt="Pièce A : Portfolio" width="49%"></a>
+  <a href="https://github.com/amine-LabsCraft"><img src="docs/images/piece_github.svg" alt="Pièce B : GitHub" width="49%"></a>
+  <a href="https://www.linkedin.com/in/amine-data-engineer"><img src="docs/images/piece_linkedin.svg" alt="Pièce C : LinkedIn" width="49%"></a>
+  <a href="LICENSE"><img src="docs/images/piece_licence.svg" alt="Pièce D : Licence MIT" width="49%"></a>
+</p>
+
+<p align="center"><sub>Conçu par <a href="https://github.com/amine-LabsCraft">Amine Ait Ali</a>, sous <a href="LICENSE">licence MIT</a>.</sub></p>
