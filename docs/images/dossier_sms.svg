@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img">
+<title>Campagne de SMS : Alerte à l'événement 6 sur 40</title>
+<style>
+.bg { fill: #ffffff; } .line { stroke: #257de0; } .grid { stroke: #e4e4e4; }
+.limit { stroke: #b3261e; } .fraud { fill: #b3261e; } .ok { fill: #257de0; }
+.ink { fill: #191919; } .muted { fill: #666666; } .ring { stroke: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #191919; } .line { stroke: #338ced; } .grid { stroke: #3a3a3a; }
+  .limit { stroke: #ff8a80; } .fraud { fill: #ff8a80; } .ok { fill: #338ced; }
+  .ink { fill: #f1f1f1; } .muted { fill: #a8a8a8; } .ring { stroke: #191919; }
+}
+text { font: 17px "Segoe UI", system-ui, sans-serif; }
+.title { font-size: 23px; font-weight: 600; }
+.line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; }
+.grid, .limit { stroke-width: 1; } .limit { stroke-dasharray: 6 5; } .ring { stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .line { animation: draw 10s linear infinite; }
+  .verdict { animation: reveal 10s linear infinite; }
+}
+@keyframes draw { 0% { stroke-dashoffset: 1; } 50%, 100% { stroke-dashoffset: 0; } }
+@keyframes reveal { 0%, 50% { opacity: 0; } 54%, 100% { opacity: 1; } }
+</style>
+<rect class="bg" width="800" height="260" rx="12"/>
+<text class="ink title" x="24" y="44">Campagne de SMS</text>
+<path class="grid" d="M60 230h700"/><text class="muted" x="50" y="235" text-anchor="end">0</text><path class="grid" d="M60 80h700"/><text class="muted" x="50" y="85" text-anchor="end">1</text>
+<path class="limit" d="M60 175.2h700"/>
+<text class="muted" x="760" y="167.2" text-anchor="end">Seuil</text>
+<path class="line" pathLength="1" d="M60.0 229.6 L77.9 227.8 L95.9 207.3 L113.8 188.2 L131.8 180.2 L149.7 174.7 L167.7 183.0 L185.6 174.0 L203.6 174.0 L221.5 174.0 L239.5 166.6 L257.4 145.6 L275.4 136.6 L293.3 104.9 L311.3 105.1 L329.2 97.9 L347.2 101.9 L365.1 113.7 L383.1 113.7 L401.0 113.7 L419.0 113.7 L436.9 110.4 L454.9 106.6 L472.8 106.6 L490.8 106.6 L508.7 106.6 L526.7 106.6 L544.6 106.6 L562.6 111.3 L580.5 111.3 L598.5 109.8 L616.4 107.1 L634.4 98.9 L652.3 96.9 L670.3 96.9 L688.2 96.9 L706.2 96.9 L724.1 94.3 L742.1 94.3 L760.0 94.3"/>
+<g class="verdict"><circle class="fraud ring" cx="149.7" cy="174.7" r="6"/><circle class="fraud ring" cx="185.6" cy="174.0" r="6"/><circle class="fraud ring" cx="203.6" cy="174.0" r="6"/><circle class="fraud ring" cx="221.5" cy="174.0" r="6"/><circle class="fraud ring" cx="239.5" cy="166.6" r="6"/><circle class="fraud ring" cx="257.4" cy="145.6" r="6"/><circle class="fraud ring" cx="275.4" cy="136.6" r="6"/><circle class="fraud ring" cx="293.3" cy="104.9" r="6"/><circle class="fraud ring" cx="311.3" cy="105.1" r="6"/><circle class="fraud ring" cx="329.2" cy="97.9" r="6"/><circle class="fraud ring" cx="347.2" cy="101.9" r="6"/><circle class="fraud ring" cx="365.1" cy="113.7" r="6"/><circle class="fraud ring" cx="383.1" cy="113.7" r="6"/><circle class="fraud ring" cx="401.0" cy="113.7" r="6"/><circle class="fraud ring" cx="419.0" cy="113.7" r="6"/><circle class="fraud ring" cx="436.9" cy="110.4" r="6"/><circle class="fraud ring" cx="454.9" cy="106.6" r="6"/><circle class="fraud ring" cx="472.8" cy="106.6" r="6"/><circle class="fraud ring" cx="490.8" cy="106.6" r="6"/><circle class="fraud ring" cx="508.7" cy="106.6" r="6"/><circle class="fraud ring" cx="526.7" cy="106.6" r="6"/><circle class="fraud ring" cx="544.6" cy="106.6" r="6"/><circle class="fraud ring" cx="562.6" cy="111.3" r="6"/><circle class="fraud ring" cx="580.5" cy="111.3" r="6"/><circle class="fraud ring" cx="598.5" cy="109.8" r="6"/><circle class="fraud ring" cx="616.4" cy="107.1" r="6"/><circle class="fraud ring" cx="634.4" cy="98.9" r="6"/><circle class="fraud ring" cx="652.3" cy="96.9" r="6"/><circle class="fraud ring" cx="670.3" cy="96.9" r="6"/><circle class="fraud ring" cx="688.2" cy="96.9" r="6"/><circle class="fraud ring" cx="706.2" cy="96.9" r="6"/><circle class="fraud ring" cx="724.1" cy="94.3" r="6"/><circle class="fraud ring" cx="742.1" cy="94.3" r="6"/><circle class="fraud ring" cx="760.0" cy="94.3" r="6"/>
+<text class="ink title" x="760" y="44" text-anchor="end">Alerte à l'événement 6 sur 40</text></g>
+</svg>

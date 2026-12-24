@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img">
+<title>SIM swap : Alerte à l'événement 2 sur 8</title>
+<style>
+.bg { fill: #ffffff; } .line { stroke: #257de0; } .grid { stroke: #e4e4e4; }
+.limit { stroke: #b3261e; } .fraud { fill: #b3261e; } .ok { fill: #257de0; }
+.ink { fill: #191919; } .muted { fill: #666666; } .ring { stroke: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #191919; } .line { stroke: #338ced; } .grid { stroke: #3a3a3a; }
+  .limit { stroke: #ff8a80; } .fraud { fill: #ff8a80; } .ok { fill: #338ced; }
+  .ink { fill: #f1f1f1; } .muted { fill: #a8a8a8; } .ring { stroke: #191919; }
+}
+text { font: 17px "Segoe UI", system-ui, sans-serif; }
+.title { font-size: 23px; font-weight: 600; }
+.line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; }
+.grid, .limit { stroke-width: 1; } .limit { stroke-dasharray: 6 5; } .ring { stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .line { animation: draw 10s linear infinite; }
+  .verdict { animation: reveal 10s linear infinite; }
+}
+@keyframes draw { 0% { stroke-dashoffset: 1; } 50%, 100% { stroke-dashoffset: 0; } }
+@keyframes reveal { 0%, 50% { opacity: 0; } 54%, 100% { opacity: 1; } }
+</style>
+<rect class="bg" width="800" height="260" rx="12"/>
+<text class="ink title" x="24" y="44">SIM swap</text>
+<path class="grid" d="M60 230h700"/><text class="muted" x="50" y="235" text-anchor="end">0</text><path class="grid" d="M60 80h700"/><text class="muted" x="50" y="85" text-anchor="end">1</text>
+<path class="limit" d="M60 175.2h700"/>
+<text class="muted" x="760" y="167.2" text-anchor="end">Seuil</text>
+<path class="line" pathLength="1" d="M60.0 229.6 L160.0 98.8 L260.0 90.0 L360.0 84.6 L460.0 83.7 L560.0 82.6 L660.0 83.9 L760.0 84.3"/>
+<g class="verdict"><circle class="fraud ring" cx="160.0" cy="98.8" r="6"/><circle class="fraud ring" cx="260.0" cy="90.0" r="6"/><circle class="fraud ring" cx="360.0" cy="84.6" r="6"/><circle class="fraud ring" cx="460.0" cy="83.7" r="6"/><circle class="fraud ring" cx="560.0" cy="82.6" r="6"/><circle class="fraud ring" cx="660.0" cy="83.9" r="6"/><circle class="fraud ring" cx="760.0" cy="84.3" r="6"/>
+<text class="ink title" x="760" y="44" text-anchor="end">Alerte à l'événement 2 sur 8</text></g>
+</svg>

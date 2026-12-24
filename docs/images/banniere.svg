@@ -1,67 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img">
-<title>TelecomGuard : chaque événement est noté, puis classé normal, à vérifier ou fraude</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" role="img">
+<title>TelecomGuard : sous le scanner, les fraudes ressortent en rouge</title>
 <style>
 text { font-family: "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
-.name { font-size: 58px; font-weight: 700; }
-.tagline { font-size: 23px; fill: #c4d3e6; }
-.label { font-size: 20px; font-weight: 600; }
-.wire { fill: none; stroke: #35506f; stroke-width: 3; }
-.core { fill: #1c3654; stroke: #5aa5f2; stroke-width: 3; }
-.pulse { fill: none; stroke: #5aa5f2; stroke-width: 3; opacity: 0; }
-.dot { opacity: 0; }
+.name { font-size: 72px; font-weight: 700; }
+.tagline { font-size: 30px; fill: #c4d3e6; }
+.key { font-size: 24px; }
+.stream path { stroke-width: 8; stroke-linecap: round; }
+.waiting { stroke: #48617f; } .normal { stroke: #5aa5f2; } .fraud { stroke: #ff7b70; }
 @media (prefers-reduced-motion: no-preference) {
-  .dot { animation: 8s linear infinite; }
-  .n { animation-name: normal; }
-  .s { animation-name: review; }
-  .f { animation-name: fraud; }
-  .pulse { transform-origin: 800px 165px; animation: pulse 2s ease-out infinite; }
+  .stream { animation: pass 24s linear infinite; }
+  .beam { animation: glow 1.8s ease-in-out infinite alternate; }
 }
-@keyframes pulse {
-  0% { transform: scale(1); opacity: .7; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
-@keyframes normal {
-  0% { transform: translate(560px, 165px); opacity: 0; fill: #ffffff; }
-  6% { opacity: 1; }
-  46% { transform: translate(800px, 165px); fill: #ffffff; }
-  50% { fill: #7fd394; }
-  92% { transform: translate(1030px, 75px); opacity: 1; fill: #7fd394; }
-  98%, 100% { transform: translate(1030px, 75px); opacity: 0; fill: #7fd394; }
-}
-@keyframes review {
-  0% { transform: translate(560px, 165px); opacity: 0; fill: #ffffff; }
-  6% { opacity: 1; }
-  46% { transform: translate(800px, 165px); fill: #ffffff; }
-  50% { fill: #f3bd57; }
-  92% { transform: translate(1030px, 165px); opacity: 1; fill: #f3bd57; }
-  98%, 100% { transform: translate(1030px, 165px); opacity: 0; fill: #f3bd57; }
-}
-@keyframes fraud {
-  0% { transform: translate(560px, 165px); opacity: 0; fill: #ffffff; }
-  6% { opacity: 1; }
-  46% { transform: translate(800px, 165px); fill: #ffffff; }
-  50% { fill: #ff8a80; }
-  92% { transform: translate(1030px, 255px); opacity: 1; fill: #ff8a80; }
-  98%, 100% { transform: translate(1030px, 255px); opacity: 0; fill: #ff8a80; }
-}
+@keyframes pass { to { transform: translateX(-1120px); } }
+@keyframes glow { from { opacity: .15; } to { opacity: .45; } }
 </style>
-<rect width="1200" height="320" rx="16" fill="#0f1f33"/>
-<text class="name" x="56" y="150">TelecomGuard</text>
-<text class="tagline" x="58" y="192">La fraude télécom détectée,</text>
-<text class="tagline" x="58" y="222">événement par événement</text>
-<path class="wire" d="M560 165H1030M800 165L1030 75M800 165L1030 255"/>
-<circle class="dot n" r="8" style="animation-delay: -0s"/>
-<circle class="dot n" r="8" style="animation-delay: -1s"/>
-<circle class="dot f" r="8" style="animation-delay: -2s"/>
-<circle class="dot n" r="8" style="animation-delay: -3s"/>
-<circle class="dot s" r="8" style="animation-delay: -4s"/>
-<circle class="dot n" r="8" style="animation-delay: -5s"/>
-<circle class="dot n" r="8" style="animation-delay: -6s"/>
-<circle class="dot f" r="8" style="animation-delay: -7s"/>
-<circle class="pulse" cx="800" cy="165" r="46"/>
-<circle class="core" cx="800" cy="165" r="46"/>
-<text class="label" x="800" y="172" text-anchor="middle">Score</text>
-<circle cx="1030" cy="75" r="10" fill="#7fd394"/><text class="label" x="1054" y="82">Normal</text>
-<circle cx="1030" cy="165" r="10" fill="#f3bd57"/><text class="label" x="1054" y="172">À vérifier</text>
-<circle cx="1030" cy="255" r="10" fill="#ff8a80"/><text class="label" x="1054" y="262">Fraude</text>
+<defs>
+<clipPath id="card"><rect width="1200" height="370" rx="16"/></clipPath>
+<clipPath id="before"><rect x="820" width="380" height="370"/></clipPath>
+<clipPath id="after"><rect width="820" height="370"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="1200" height="370" fill="#0f1f33"/>
+<g clip-path="url(#before)"><g class="stream"><path class="waiting" d="M0 344v-26M14 344v-26M28 344v-26M42 344v-26M56 344v-26M70 344v-26M84 344v-26M98 344v-26M112 344v-26M126 344v-26M140 344v-26M154 344v-26M168 344v-26M182 344v-26M196 344v-26M210 344v-26M224 344v-26M238 344v-26M252 344v-26M266 344v-26M280 344v-26M294 344v-26M308 344v-26M322 344v-26M336 344v-26M350 344v-26M364 344v-26M378 344v-26M392 344v-26M406 344v-26M420 344v-26M434 344v-26M448 344v-26M462 344v-26M476 344v-26M490 344v-26M504 344v-26M518 344v-26M532 344v-26M546 344v-26M560 344v-26M574 344v-26M588 344v-26M602 344v-26M616 344v-26M630 344v-26M644 344v-26M658 344v-26M672 344v-26M686 344v-26M700 344v-26M714 344v-26M728 344v-26M742 344v-26M756 344v-26M770 344v-26M784 344v-26M798 344v-26M812 344v-26M826 344v-26M840 344v-26M854 344v-26M868 344v-26M882 344v-26M896 344v-26M910 344v-26M924 344v-26M938 344v-26M952 344v-26M966 344v-26M980 344v-26M994 344v-26M1008 344v-26M1022 344v-26M1036 344v-26M1050 344v-26M1064 344v-26M1078 344v-26M1092 344v-26M1106 344v-26M1120 344v-26M1134 344v-26M1148 344v-26M1162 344v-26M1176 344v-26M1190 344v-26M1204 344v-26M1218 344v-26M1232 344v-26M1246 344v-26M1260 344v-26M1274 344v-26M1288 344v-26M1302 344v-26M1316 344v-26M1330 344v-26M1344 344v-26M1358 344v-26M1372 344v-26M1386 344v-26M1400 344v-26M1414 344v-26M1428 344v-26M1442 344v-26M1456 344v-26M1470 344v-26M1484 344v-26M1498 344v-26M1512 344v-26M1526 344v-26M1540 344v-26M1554 344v-26M1568 344v-26M1582 344v-26M1596 344v-26M1610 344v-26M1624 344v-26M1638 344v-26M1652 344v-26M1666 344v-26M1680 344v-26M1694 344v-26M1708 344v-26M1722 344v-26M1736 344v-26M1750 344v-26M1764 344v-26M1778 344v-26M1792 344v-26M1806 344v-26M1820 344v-26M1834 344v-26M1848 344v-26M1862 344v-26M1876 344v-26M1890 344v-26M1904 344v-26M1918 344v-26M1932 344v-26M1946 344v-26M1960 344v-26M1974 344v-26M1988 344v-26M2002 344v-26M2016 344v-26M2030 344v-26M2044 344v-26M2058 344v-26M2072 344v-26M2086 344v-26M2100 344v-26M2114 344v-26M2128 344v-26M2142 344v-26M2156 344v-26M2170 344v-26M2184 344v-26M2198 344v-26M2212 344v-26M2226 344v-26"/></g></g>
+<g clip-path="url(#after)"><g class="stream">
+<path class="normal" d="M0 344v-12M14 344v-12M28 344v-12M42 344v-12M56 344v-12M70 344v-12M84 344v-12M98 344v-12M112 344v-12M126 344v-12M140 344v-41M154 344v-19M168 344v-17M182 344v-18M196 344v-12M210 344v-12M224 344v-12M238 344v-12M252 344v-12M266 344v-12M280 344v-12M294 344v-12M308 344v-12M322 344v-14M336 344v-33M350 344v-50M364 344v-58M392 344v-55M644 344v-12M658 344v-12M672 344v-12M686 344v-12M700 344v-12M714 344v-12M728 344v-12M742 344v-12M756 344v-12M868 344v-12M882 344v-12M896 344v-41M910 344v-19M924 344v-17M938 344v-18M952 344v-34M1120 344v-12M1134 344v-12M1148 344v-12M1162 344v-12M1176 344v-12M1190 344v-12M1204 344v-12M1218 344v-12M1232 344v-12M1246 344v-12M1260 344v-41M1274 344v-19M1288 344v-17M1302 344v-18M1316 344v-12M1330 344v-12M1344 344v-12M1358 344v-12M1372 344v-12M1386 344v-12M1400 344v-12M1414 344v-12M1428 344v-12M1442 344v-14M1456 344v-33M1470 344v-50M1484 344v-58M1512 344v-55M1764 344v-12M1778 344v-12M1792 344v-12M1806 344v-12M1820 344v-12M1834 344v-12M1848 344v-12M1862 344v-12M1876 344v-12M1988 344v-12M2002 344v-12M2016 344v-41M2030 344v-19M2044 344v-17M2058 344v-18M2072 344v-34"/><path class="fraud" d="M378 344v-63M406 344v-64M420 344v-64M434 344v-64M448 344v-70M462 344v-90M476 344v-98M490 344v-127M504 344v-127M518 344v-134M532 344v-130M546 344v-119M560 344v-119M574 344v-119M588 344v-119M602 344v-122M616 344v-126M630 344v-126M770 344v-133M784 344v-141M798 344v-146M812 344v-147M826 344v-148M840 344v-146M854 344v-146M966 344v-128M980 344v-143M994 344v-149M1008 344v-150M1022 344v-150M1036 344v-150M1050 344v-150M1064 344v-150M1078 344v-150M1092 344v-150M1106 344v-150M1498 344v-63M1526 344v-64M1540 344v-64M1554 344v-64M1568 344v-70M1582 344v-90M1596 344v-98M1610 344v-127M1624 344v-127M1638 344v-134M1652 344v-130M1666 344v-119M1680 344v-119M1694 344v-119M1708 344v-119M1722 344v-122M1736 344v-126M1750 344v-126M1890 344v-133M1904 344v-141M1918 344v-146M1932 344v-147M1946 344v-148M1960 344v-146M1974 344v-146M2086 344v-128M2100 344v-143M2114 344v-149M2128 344v-150M2142 344v-150M2156 344v-150M2170 344v-150M2184 344v-150M2198 344v-150M2212 344v-150M2226 344v-150"/>
+</g></g>
+<rect class="beam" x="806" y="40" width="28" height="330" fill="#5aa5f2" opacity=".3"/>
+<path d="M820 40V370" stroke="#ffffff" stroke-width="3"/>
+</g>
+<text class="name" x="52" y="104">TelecomGuard</text>
+<text class="tagline" x="56" y="152">Trouver le fraudeur dans la foule</text>
+<path d="M880 92v-24" stroke="#5aa5f2" stroke-width="8" stroke-linecap="round"/>
+<text class="key" x="902" y="90">Classé normal</text>
+<path d="M880 138v-24" stroke="#ff7b70" stroke-width="8" stroke-linecap="round"/>
+<text class="key" x="902" y="136">Classé fraude</text>
 </svg>
