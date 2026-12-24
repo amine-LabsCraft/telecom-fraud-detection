@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TelecomGuard – Supervision de la fraude</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f4; --card: #fff; --ink: #191919; --muted: #5f5f5f; --line: #e0e0de;
+  --accent: #1f6fc9; --on-accent: #fff; --fraud: #b3261e; --suspect: #8a5a00; --normal: #1d7a34;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212; --card: #1c1c1c; --ink: #f1f1f1; --muted: #a8a8a8; --line: #333;
+    --accent: #5aa5f2; --on-accent: #0d1520; --fraud: #ff8a80; --suspect: #f3bd57; --normal: #7fd394;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 1160px; margin: 0 auto; padding: 24px 20px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 20px; }
+h1 { font-size: 24px; margin: 0; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+.muted { color: var(--muted); }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+dl.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0; }
+dl.tiles dt { color: var(--muted); font-size: 13px; }
+dl.tiles dd { margin: 0; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; padding: 8px 14px; min-height: 40px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { font-size: 13px; color: var(--muted); display: block; }
+input, select { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-top: 4px; }
+form button { grid-column: 1 / -1; }
+#answer { min-height: 48px; margin: 14px 0 0; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--muted); font-size: 13px; font-weight: 500; }
+th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.FRAUD { color: var(--fraud); font-weight: 600; }
+.SUSPICIOUS { color: var(--suspect); font-weight: 600; }
+.NORMAL { color: var(--normal); }
+@media (max-width: 760px) { .columns { grid-template-columns: minmax(0, 1fr); } dl.tiles { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>TelecomGuard</h1>
+    <span class="muted" id="health" role="status">Connexion au service…</span>
+  </header>
+
+  <section aria-label="Bilan de la session">
+    <dl class="tiles">
+      <div><dt>Événements analysés</dt><dd id="total">0</dd></div>
+      <div><dt>Fraudes</dt><dd id="fraud">0</dd></div>
+      <div><dt>À vérifier</dt><dd id="suspicious">0</dd></div>
+      <div><dt>Temps médian par requête</dt><dd id="latency">–</dd></div>
+    </dl>
+  </section>
+
+  <div class="columns">
+    <section>
+      <h2>Rejouer un scénario</h2>
+      <p class="muted">Chaque scénario envoie une suite d'événements depuis un nouveau numéro. Le score évolue avec le comportement.</p>
+      <div class="buttons" id="scenarios"></div>
+      <p id="answer" role="status"></p>
+    </section>
+    <section>
+      <h2>Analyser un événement</h2>
+      <form id="form">
+        <label>Appelant<input name="caller_id" required value="+212661000001"></label>
+        <label>Destinataire<input name="receiver_id" required value="+212661000002"></label>
+        <label>Type<select name="call_type"><option value="voice">Appel</option><option value="sms">SMS</option><option value="data">Données</option></select></label>
+        <label>Durée (s)<input name="call_duration_sec" type="number" min="0" max="86400" value="60"></label>
+        <label>Pays du destinataire<input name="country_code" maxlength="2" pattern="[A-Za-z]{2}" title="Code pays à deux lettres" value="MA"></label>
+        <label>En itinérance<select name="roaming_flag"><option value="false">Non</option><option value="true">Oui</option></select></label>
+        <button class="primary">Analyser</button>
+      </form>
+    </section>
+  </div>
+
+  <section>
+    <h2>Derniers événements</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Derniers événements">
+      <table>
+        <thead><tr><th>Heure</th><th>Appelant</th><th>Pays</th><th>Décision</th><th>Score</th><th>Anomalie</th><th>Signaux</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="7" class="muted">Aucun événement. Lancez un scénario pour commencer.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LABELS = { FRAUD: "Fraude", SUSPICIOUS: "À vérifier", NORMAL: "Normal" };
+const RULES = {
+  IRSF_DESTINATION: "Destination surtaxée", MASS_SMS: "SMS en masse", IMPOSSIBLE_TRAVEL: "Déplacement impossible",
+  NIGHT_BURST: "Rafale nocturne", CLOSED_GROUP: "Groupe fermé",
+};
+const stats = { total: 0, FRAUD: 0, SUSPICIOUS: 0, NORMAL: 0, times: [] };
+const digits = (n) => Array.from({ length: n }, () => Math.floor(Math.random() * 10)).join("");
+const mobile = () => "+2126" + digits(8);
+const number = (value) => value.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// Each scenario lists events with an offset in minutes; the last one happens now.
+const SCENARIOS = {
+  "Usage normal": () => {
+    const friends = [mobile(), mobile(), mobile()];
+    return [0, 95, 210, 340].map((m, i) => ({ m, receiver_id: friends[i % 3], call_type: i % 2 ? "sms" : "voice", call_duration_sec: i % 2 ? 0 : 140 }));
+  },
+  "Numéros surtaxés": () => {
+    const target = "+224" + digits(7);
+    return Array.from({ length: 10 }, (_, i) => ({ m: i * 6, receiver_id: target, country_code: "GN", call_duration_sec: 600 }));
+  },
+  "Campagne de SMS": () => Array.from({ length: 45 }, (_, i) => ({ m: i * 0.15, receiver_id: mobile(), call_type: "sms" })),
+  "SIM swap": () => [
+    { m: 0, receiver_id: mobile(), call_duration_sec: 90 },
+    ...Array.from({ length: 6 }, (_, i) => ({ m: 40 + i * 7, receiver_id: mobile(), call_type: "sms", latitude: 48.8566, longitude: 2.3522, cell_tower_id: "FR-PAR-001", roaming_flag: true })),
+  ],
+};
+
+async function post(path, body) {
+  const started = performance.now();
+  const response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await response.json();
+  if (!response.ok) {
+    const detail = Array.isArray(data.detail) ? data.detail.map((d) => `${d.loc.at(-1)} : ${d.msg}`).join(", ") : data.detail;
+    throw new Error(detail || `erreur ${response.status}`);
+  }
+  stats.times.push(performance.now() - started);
+  return data;
+}
+
+function cell(row, text, className) {
+  const td = row.insertCell();
+  td.textContent = text;
+  if (className) td.className = className;
+}
+
+function record(events, results) {
+  if (!stats.total) $("rows").replaceChildren();
+  events.forEach((event, i) => {
+    const result = results[i];
+    stats.total += 1;
+    stats[result.decision] += 1;
+    const row = $("rows").insertRow(0);
+    cell(row, new Date(event.timestamp).toLocaleTimeString("fr-FR"));
+    cell(row, event.caller_id);
+    cell(row, (event.country_code || "MA").toUpperCase());
+    cell(row, LABELS[result.decision], result.decision);
+    cell(row, number(result.fraud_score));
+    cell(row, number(result.anomaly_score));
+    cell(row, result.triggered_rules.map((r) => RULES[r] || r).join(", ") || "–");
+  });
+  while ($("rows").rows.length > 60) $("rows").deleteRow(-1);
+  $("total").textContent = stats.total;
+  $("fraud").textContent = stats.FRAUD;
+  $("suspicious").textContent = stats.SUSPICIOUS;
+  const sorted = [...stats.times].sort((a, b) => a - b);
+  $("latency").textContent = `${Math.round(sorted[Math.floor(sorted.length / 2)])} ms`;
+}
+
+async function withButton(button, action) {
+  button.disabled = true;
+  try { await action(); } catch (error) { $("answer").textContent = `Échec de l'analyse : ${error.message}`; }
+  button.disabled = false;
+}
+
+for (const [name, build] of Object.entries(SCENARIOS)) {
+  const button = document.createElement("button");
+  button.textContent = name;
+  button.onclick = () => withButton(button, async () => {
+    const steps = build(), caller_id = mobile(), end = Date.now(), last = steps.at(-1).m;
+    const events = steps.map(({ m, ...event }) => ({ ...event, caller_id, timestamp: new Date(end - (last - m) * 60000).toISOString() }));
+    const data = await post("/score/batch", { events });
+    record(events, data.results);
+    const first = data.results.findIndex((r) => r.decision !== "NORMAL");
+    $("answer").textContent = first < 0
+      ? `${name} : aucun des ${events.length} événements ne déclenche d'alerte.`
+      : `${name} : première alerte à l'événement ${first + 1} sur ${events.length}, ${data.fraud_count} classés fraude et ${data.suspicious_count} à vérifier.`;
+  });
+  $("scenarios").append(button);
+}
+
+$("form").onsubmit = (submit) => {
+  submit.preventDefault();
+  withButton(submit.submitter || $("form").querySelector("button"), async () => {
+    const event = Object.fromEntries(new FormData($("form")));
+    event.call_duration_sec = Number(event.call_duration_sec);
+    event.roaming_flag = event.roaming_flag === "true";
+    event.timestamp = new Date().toISOString();
+    const result = await post("/score/event", event);
+    record([event], [result]);
+    $("answer").textContent = `Événement classé « ${LABELS[result.decision]} », score ${number(result.fraud_score)}.`;
+  });
+};
+
+fetch("/health").then((r) => r.json())
+  .then((h) => { $("health").textContent = `Service actif, version ${h.version}, modèle du ${new Date(h.trained_at).toLocaleDateString("fr-FR")}`; })
+  .catch(() => { $("health").textContent = "Service injoignable"; });
+</script>
+</body>
+</html>
