@@ -16,10 +16,10 @@ text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 22px; fill: #f
   .p2 { animation: show2 11s linear infinite; }
   .t3 { animation: show3 11s linear infinite; }
 }
-@keyframes type0 { 0%, 3% { transform: translateX(0); opacity: 1; animation-timing-function: steps(18); } 17%, 99% { transform: translateX(198px); opacity: 1; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes type0 { 0%, 3% { transform: translateX(0); opacity: 1; animation-timing-function: steps(18); } 17%, 99% { transform: translateX(206px); opacity: 1; } 100% { transform: translateX(0); opacity: 1; } }
 @keyframes show0 { 0%, 2% { opacity: 0; } 3%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
 @keyframes show1 { 0%, 21% { opacity: 0; } 22%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
-@keyframes type2 { 0%, 32% { transform: translateX(0); opacity: 1; animation-timing-function: steps(18); } 46%, 99% { transform: translateX(198px); opacity: 1; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes type2 { 0%, 32% { transform: translateX(0); opacity: 1; animation-timing-function: steps(18); } 46%, 99% { transform: translateX(206px); opacity: 1; } 100% { transform: translateX(0); opacity: 1; } }
 @keyframes show2 { 0%, 31% { opacity: 0; } 32%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
 @keyframes show3 { 0%, 50% { opacity: 0; } 51%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
 </style>

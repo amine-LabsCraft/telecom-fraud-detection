@@ -174,7 +174,7 @@ def terminal(metrics: dict) -> str:
             frames.append(
                 f"@keyframes type{i} {{ 0%, {start}% {{ transform: translateX(0); opacity: 1; "
                 f"animation-timing-function: steps({len(text)}); }} "
-                f"{start + 14}%, 99% {{ transform: translateX({width}px); opacity: 1; }} "
+                f"{start + 14}%, 99% {{ transform: translateX({width + 8}px); opacity: 1; }} "
                 "100% { transform: translateX(0); opacity: 1; } }"
             )
         else:
