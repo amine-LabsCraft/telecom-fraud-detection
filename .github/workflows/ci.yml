@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    services:
+      kafka:
+        image: apache/kafka:3.9.1
+        ports: ["9092:9092"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.4,<3"
+          pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Tests, including a real Kafka broker
+        env:
+          KAFKA_TEST_SERVERS: localhost:9092
+        run: pytest --cov=telecomguard --cov-report=term --durations=5
+
+  docker:
+    name: Docker Compose, end to end
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TRAIN_EVENTS: 30000
+      TRAIN_TRANSACTIONS: 15000
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build, train and start every service
+        run: |
+          docker compose build trainer
+          docker compose up --detach
+          timeout 300 sh -c 'until curl -fs localhost:8000/health; do sleep 3; done'
+      - name: Score an event through the API
+        run: |
+          curl -fsS localhost:8000/score/event -H 'Content-Type: application/json' -d '{
+            "timestamp": "2025-03-10T10:00:00Z",
+            "caller_id": "+212661000001",
+            "receiver_id": "+212661000002"
+          }' | tee /dev/stderr | grep -q '"decision":"NORMAL"'
+      - name: Send events through Kafka and read an alert
+        run: |
+          docker compose exec -T api telecomguard produce --limit 5000
+          docker compose exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh \
+            --bootstrap-server localhost:9092 --topic telecom.fraud.alerts \
+            --from-beginning --max-messages 1 --timeout-ms 90000 | tee /dev/stderr | grep -q '"decision"'
+      - name: Prometheus reads the API
+        run: |
+          timeout 90 sh -c 'until curl -fs "localhost:9090/api/v1/query?query=telecomguard_decisions_total" | grep -q NORMAL; do sleep 3; done'
+      - name: Logs
+        if: failure()
+        run: docker compose logs --tail 80

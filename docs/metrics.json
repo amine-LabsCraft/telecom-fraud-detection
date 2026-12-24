@@ -1,0 +1,239 @@
+{
+  "version": "2.0.0",
+  "trained_at": "2026-12-24T21:31:20+00:00",
+  "data": {
+    "calls": 100000,
+    "transactions": 50000,
+    "synthetic": true,
+    "seed": 42
+  },
+  "environment": {
+    "python": "3.12.8",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cpu"
+  },
+  "calls": {
+    "events": 23567,
+    "fraud_rate": 0.0389,
+    "ranking": {
+      "classifier": {
+        "roc_auc": 0.9694,
+        "average_precision": 0.8022
+      },
+      "anomaly": {
+        "roc_auc": 0.9208,
+        "average_precision": 0.56
+      },
+      "isolation_forest": {
+        "roc_auc": 0.9143,
+        "average_precision": 0.4819
+      },
+      "ocsvm": {
+        "roc_auc": 0.8966,
+        "average_precision": 0.6307
+      },
+      "autoencoder": {
+        "roc_auc": 0.8608,
+        "average_precision": 0.3565
+      }
+    },
+    "classifier_interval_95": {
+      "roc_auc": [
+        0.9538,
+        0.9822
+      ],
+      "average_precision": [
+        0.6839,
+        0.8812
+      ]
+    },
+    "decisions": {
+      "FRAUD": {
+        "alerts": 722,
+        "precision": 0.8296,
+        "recall": 0.6539,
+        "false_positive_rate": 0.0054
+      },
+      "FRAUD or SUSPICIOUS": {
+        "alerts": 833,
+        "precision": 0.7659,
+        "recall": 0.6965,
+        "false_positive_rate": 0.0086
+      },
+      "simple rules": {
+        "alerts": 721,
+        "precision": 0.5784,
+        "recall": 0.4552,
+        "false_positive_rate": 0.0134
+      }
+    },
+    "by_type": {
+      "fraud_ring": {
+        "events": 168,
+        "event_recall": 0.3274,
+        "incidents": 8,
+        "incidents_caught": 8,
+        "median_events_before_alert": 6.0
+      },
+      "irsf": {
+        "events": 169,
+        "event_recall": 0.9763,
+        "incidents": 13,
+        "incidents_caught": 13,
+        "median_events_before_alert": 1.0
+      },
+      "sim_swap": {
+        "events": 100,
+        "event_recall": 0.55,
+        "incidents": 18,
+        "incidents_caught": 15,
+        "median_events_before_alert": 4.0
+      },
+      "sms_spam": {
+        "events": 361,
+        "event_recall": 0.8006,
+        "incidents": 6,
+        "incidents_caught": 5,
+        "median_events_before_alert": 6.0
+      },
+      "stolen_sim": {
+        "events": 118,
+        "event_recall": 0.6271,
+        "incidents": 11,
+        "incidents_caught": 10,
+        "median_events_before_alert": 4.5
+      }
+    }
+  },
+  "transactions": {
+    "events": 11444,
+    "fraud_rate": 0.0156,
+    "ranking": {
+      "classifier": {
+        "roc_auc": 0.9851,
+        "average_precision": 0.8429
+      },
+      "anomaly": {
+        "roc_auc": 0.9134,
+        "average_precision": 0.3683
+      },
+      "isolation_forest": {
+        "roc_auc": 0.9405,
+        "average_precision": 0.3971
+      },
+      "ocsvm": {
+        "roc_auc": 0.5571,
+        "average_precision": 0.3326
+      },
+      "autoencoder": {
+        "roc_auc": 0.7198,
+        "average_precision": 0.2596
+      }
+    },
+    "classifier_interval_95": {
+      "roc_auc": [
+        0.9757,
+        0.9925
+      ],
+      "average_precision": [
+        0.7996,
+        0.8853
+      ]
+    },
+    "decisions": {
+      "FRAUD": {
+        "alerts": 105,
+        "precision": 0.9524,
+        "recall": 0.5587,
+        "false_positive_rate": 0.0004
+      },
+      "FRAUD or SUSPICIOUS": {
+        "alerts": 207,
+        "precision": 0.6522,
+        "recall": 0.7542,
+        "false_positive_rate": 0.0064
+      },
+      "simple rules": {
+        "alerts": 63,
+        "precision": 0.2857,
+        "recall": 0.1006,
+        "false_positive_rate": 0.004
+      }
+    },
+    "by_type": {
+      "fraud_ring": {
+        "events": 112,
+        "event_recall": 0.7946,
+        "incidents": 8,
+        "incidents_caught": 8,
+        "median_events_before_alert": 2.0
+      },
+      "mobile_money_fraud": {
+        "events": 67,
+        "event_recall": 0.6866,
+        "incidents": 16,
+        "incidents_caught": 16,
+        "median_events_before_alert": 2.0
+      }
+    }
+  },
+  "accounts": {
+    "accounts": 6093,
+    "fraud_rate": 0.0254,
+    "graphsage": {
+      "roc_auc": 0.9862,
+      "average_precision": 0.9095,
+      "alerts": 144,
+      "precision": 0.8889,
+      "recall": 0.8258,
+      "false_positive_rate": 0.0027
+    },
+    "same_network_without_edges": {
+      "roc_auc": 0.9795,
+      "average_precision": 0.8102,
+      "alerts": 125,
+      "precision": 0.824,
+      "recall": 0.6645,
+      "false_positive_rate": 0.0037
+    }
+  },
+  "unseen_fraud": {
+    "fraud_ring": {
+      "incidents": 8,
+      "classifier_only": 0.0,
+      "anomaly_only": 0.375,
+      "both": 0.375
+    },
+    "irsf": {
+      "incidents": 13,
+      "classifier_only": 0.0769,
+      "anomaly_only": 1.0,
+      "both": 1.0
+    },
+    "sim_swap": {
+      "incidents": 18,
+      "classifier_only": 0.0,
+      "anomaly_only": 0.4444,
+      "both": 0.4444
+    },
+    "sms_spam": {
+      "incidents": 6,
+      "classifier_only": 0.0,
+      "anomaly_only": 0.5,
+      "both": 0.5
+    },
+    "stolen_sim": {
+      "incidents": 11,
+      "classifier_only": 0.0,
+      "anomaly_only": 0.0,
+      "both": 0.0
+    }
+  },
+  "latency": {
+    "events": 1950,
+    "p50_ms": 7.4427,
+    "p95_ms": 8.7846,
+    "p99_ms": 11.6439,
+    "batch_events_per_second": 21098
+  }
+}
