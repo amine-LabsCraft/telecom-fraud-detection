@@ -1,12 +1,42 @@
-# TelecomGuard
+<p align="center">
+  <img src="docs/images/banniere.svg" alt="TelecomGuard : chaque événement est noté, puis classé normal, à vérifier ou fraude" width="100%">
+</p>
 
-[![CI](https://github.com/amine-LabsCraft/telecom-fraud-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/amine-LabsCraft/telecom-fraud-detection/actions/workflows/ci.yml)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](pyproject.toml)
-[![Licence MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+<p align="center">
+  <a href="https://github.com/amine-LabsCraft/telecom-fraud-detection/actions/workflows/ci.yml"><img src="https://github.com/amine-LabsCraft/telecom-fraud-detection/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.11%2B-3776AB" alt="Python 3.11 ou plus récent"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="Licence MIT"></a>
+</p>
+
+<p align="center"><b>
+  <a href="#démarrage-rapide">Installer</a> &nbsp;|&nbsp;
+  <a href="#démo-interactive">Démo</a> &nbsp;|&nbsp;
+  <a href="#résultats">Résultats</a> &nbsp;|&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;|&nbsp;
+  <a href="#api">API</a> &nbsp;|&nbsp;
+  <a href="#limites">Limites</a>
+</b></p>
+
+# TelecomGuard
 
 Détection de fraude pour un opérateur télécom marocain : appels, SMS et mobile money. Le projet va de la simulation des données jusqu'au score en temps réel, par API ou par Kafka.
 
+> [!NOTE]
 > **Données synthétiques.** Aucun abonné réel n'est utilisé. Les résultats mesurent la méthode sur un trafic simulé. Ils ne prédisent pas la performance sur un vrai réseau.
+
+### Un voyageur n'est pas un fraudeur
+
+Le score suit le comportement, événement par événement. Celui du voyageur monte à son arrivée à Paris, puis retombe. Celui de la campagne de SMS franchit le seuil.
+
+<p align="center">
+  <img src="docs/images/score_anime.svg" alt="Deux courbes animées : le voyageur finit à 0,04, classé normal ; la campagne de SMS finit à 0,90, classée fraude" width="100%">
+</p>
+
+## Démo interactive
+
+Une page HTML, CSS et JavaScript rejoue cinq scénarios avec les scores du modèle : lecture, pause et retour sur chaque événement. Elle ne demande aucune installation : clonez le dépôt et ouvrez [`docs/index.html`](docs/index.html) dans un navigateur.
+
+Pour noter **vos propres événements**, lancez le [tableau de bord](#démarrage-rapide), relié au modèle :
 
 ![Tableau de bord TelecomGuard](docs/images/tableau_de_bord.jpg)
 
@@ -149,6 +179,10 @@ Extrait de la réponse :
 
 ## Fraudes simulées
 
+<details>
+<summary><b>Voir les six types de fraude et les cas difficiles</b></summary>
+<br>
+
 | Type | Comportement |
 |---|---|
 | IRSF | Une ligne piratée appelle des numéros surtaxés à l'étranger |
@@ -160,7 +194,13 @@ Extrait de la réponse :
 
 Le trafic légitime contient des cas difficiles : voyageurs, clients qui appellent l'étranger, entreprises qui envoient des SMS en nombre, travailleurs de nuit. Sans eux, une seule règle suffirait et les scores n'auraient aucun sens. Les hypothèses métier sont décrites dans [`docs/fraud_patterns.md`](docs/fraud_patterns.md).
 
+</details>
+
 ## Configuration
+
+<details>
+<summary><b>Voir les variables d'environnement</b></summary>
+<br>
 
 | Variable | Défaut | Rôle |
 |---|---|---|
@@ -170,7 +210,13 @@ Le trafic légitime contient des cas difficiles : voyageurs, clients qui appelle
 | `KAFKA_BOOTSTRAP_SERVERS` | `localhost:9092` | Adresse de Kafka |
 | `KAFKA_CONSUMER_GROUP` | `telecomguard-scorer` | Groupe du worker |
 
+</details>
+
 ## Structure
+
+<details>
+<summary><b>Voir les fichiers du projet</b></summary>
+<br>
 
 ```text
 src/telecomguard/
@@ -188,6 +234,10 @@ src/telecomguard/
 ├── monitoring.py    dérive des données
 └── cli.py           commandes train, serve, produce, worker
 ```
+
+Les scores de la démo et l'animation se régénèrent après un entraînement avec `python tools/build_demo.py`.
+
+</details>
 
 ## Tests
 
